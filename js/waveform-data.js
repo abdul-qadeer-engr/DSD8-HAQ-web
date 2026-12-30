@@ -1098,7 +1098,7 @@ window.DSD8_WAVEFORM_SPECS = {
       {
         "name": "clk_100",
         "label": "Board clock 100 MHz",
-        "desc": "Basys 3 oscillator (10 ns period, shown as 5 ns half-cycles).",
+        "desc": "Nexys 4 DDR oscillator (10 ns period, shown as 5 ns half-cycles).",
         "kind": "bit",
         "values": [
           1,

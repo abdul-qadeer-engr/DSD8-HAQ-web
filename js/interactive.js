@@ -8,7 +8,7 @@
   const reduceMotion =
     window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // First ten retire-trace lines of T36 (README §7.2), with their instructions.
+  // First ten retire-trace lines of T36 (README §5.2), with their instructions.
   const T36 = [
     ['0001 000 120d 1 1 0d 0 00 00 0000', 'LDI R1, 13'],
     ['0002 001 1407 1 2 07 0 00 00 0000', 'LDI R2, 7'],
@@ -205,7 +205,7 @@
         p.classList.add('is-running');
         if (note) {
           const id = p.querySelector('.push__id').textContent;
-          note.textContent = 'Merging ' + id + ': ' + p.querySelector('.push__what').textContent + ' … CI running';
+          note.textContent = 'Merging ' + id + ': ' + p.querySelector('.push__what').textContent + ' … running the tests';
           if (id === 'A1') note.textContent += ' · unit testbenches 7 → 11, conformance 0 → 18';
         }
         i += 1;

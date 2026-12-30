@@ -1,4 +1,4 @@
-/* Secure-channel protocol stepper (README §8.3, Figure 33).
+/* Secure-channel protocol stepper (README §10.4).
    A is the server, B the client. Public keys cross first, B's then A's; then the
    key-consistency check (B checks, A trusts B's verdict); then data, always
    encrypted with the receiver's public key. */

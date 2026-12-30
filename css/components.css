@@ -834,6 +834,7 @@
 
 .figure-card figcaption strong { color: var(--text-primary); }
 
+.figure-pair .board-table { margin-top: clamp(1.5rem, 3vw, 2.25rem); align-self: start; }
 .figure-pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

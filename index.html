@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DSD-8 Processor · 8-bit Verilog core, RSA security enclave &amp; RTL-to-GDSII</title>
-  <meta name="description" content="DSD-8: an 8-bit Harvard processor in Verilog, taken from a frozen specification to a Basys 3 FPGA and a routed SkyWater 130 nm layout, with an RSA security enclave and a hardware debugger designed on top of it.">
+  <meta name="description" content="DSD-8: an 8-bit Harvard processor in Verilog, taken from a frozen specification to a Nexys 4 DDR FPGA board and a routed SkyWater 130 nm layout, with an RSA security enclave and a hardware debugger designed on top of it.">
   <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#070b14" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="DSD-8 Processor">
-  <meta property="og:description" content="An 8-bit Harvard processor in Verilog: 19/19 unit testbenches, 42/42 conformance programs, 35/35 injected bugs caught, 238 LUTs on a Basys 3, 0.25 mm² in SkyWater 130 nm.">
+  <meta property="og:description" content="An 8-bit Harvard processor in Verilog: 19/19 unit testbenches, 42/42 conformance programs, 35/35 injected bugs caught, five of five board tests passed on a Nexys 4 DDR, 0.25 mm² in SkyWater 130 nm.">
   <meta property="og:type" content="website">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='6' width='20' height='20' rx='4' fill='%234338ca'/%3E%3Cpath d='M10 2v4M16 2v4M22 2v4M10 26v4M16 26v4M22 26v4M2 10h4M2 16h4M2 22h4M26 10h4M26 16h4M26 22h4' stroke='%234338ca' stroke-width='2'/%3E%3Ctext x='16' y='20.5' font-family='monospace' font-size='10' font-weight='700' fill='white' text-anchor='middle'%3E8%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -129,12 +129,12 @@
           <div class="hero-copy">
             <span class="hero-eyebrow reveal" data-stagger="0"><span class="live-dot" aria-hidden="true"></span>Digital System Design · course project</span>
             <h1 class="hero-title reveal" data-stagger="1" id="hero-title">DSD-8 <span class="hero-title__accent">Processor</span></h1>
-            <p class="hero-subtitle reveal" data-stagger="2">An 8-bit Harvard processor in Verilog, taken from a frozen specification to a Basys&nbsp;3 FPGA and a routed SkyWater 130&nbsp;nm layout, with an RSA security enclave and a hardware debugger that we designed on top of it.</p>
+            <p class="hero-subtitle reveal" data-stagger="2">An 8-bit Harvard processor in Verilog, taken from a frozen specification to a working Nexys&nbsp;4&nbsp;DDR board and a routed SkyWater 130&nbsp;nm layout, with an RSA security enclave and a hardware debugger that we designed on top of it.</p>
             <ul class="hero-chips reveal" data-stagger="3" aria-label="Key facts">
               <li>16 instructions · 5 formats</li>
               <li>8 × 8-bit registers</li>
               <li>Multi-cycle FSM · CPI 3</li>
-              <li>Basys 3 · 25 MHz</li>
+              <li>Nexys 4 DDR · 25 MHz</li>
               <li>sky130 · 50 MHz met</li>
             </ul>
             <div class="hero-ctas reveal" data-stagger="4">
@@ -148,8 +148,8 @@
 
           <div class="hero-media reveal" data-stagger="2">
             <figure class="hero-photo-frame glass-panel">
-              <img id="hero-board-img" src="assets/hero-board.webp" width="800" height="600" alt="Digilent Basys 3 Artix-7 FPGA board, the target for dsd8_top and dsd8_secure_top" fetchpriority="high">
-              <figcaption class="hero-photo-caption">Digilent Basys 3 · Artix-7 xc7a35t · core clock 100 MHz ÷ 4 = 25 MHz</figcaption>
+              <img id="hero-board-img" src="assets/hero-board.webp" width="1180" height="885" alt="Our Digilent Nexys 4 DDR board running the multiply program, with LD6, LD4, LD3, LD1, LD0 and LD15 lit" fetchpriority="high">
+              <figcaption class="hero-photo-caption">Our Nexys 4 DDR (Artix-7 xc7a100t) running T36 at 25 MHz</figcaption>
             </figure>
 
             <div class="trace-terminal glass-panel" id="hero-trace" role="group" aria-label="Retire trace of program T36, multiply 13 by 7">
@@ -191,8 +191,8 @@
             <span class="stat-card__label">injected core bugs caught (+15/15 in the extension)</span>
           </li>
           <li class="stat-card glass-panel reveal" data-stagger="3">
-            <span class="stat-card__value"><span data-count-target="238">238</span><small> LUTs</small></span>
-            <span class="stat-card__label">core on the Basys 3 (1.1 %)</span>
+            <span class="stat-card__value"><span data-count-target="5">5</span><small>/5</small></span>
+            <span class="stat-card__label">board tests on the Nexys 4 DDR gave the result the simulation predicted</span>
           </li>
           <li class="stat-card glass-panel reveal" data-stagger="4">
             <span class="stat-card__value">0.25<small> mm²</small></span>
@@ -243,8 +243,8 @@
               <a href="#silicon" class="journey-stage__link">
                 <span class="journey-stage__node" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M7 10h2M7 14h2M12 10h5v4h-5z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span>
                 <span class="journey-stage__status" data-status>board</span>
-                <span class="journey-stage__title">Basys 3 FPGA</span>
-                <span class="journey-stage__fact">238 LUTs (1.1 %) · T36 shows 0x5B on the LEDs</span>
+                <span class="journey-stage__title">Nexys 4 DDR board</span>
+                <span class="journey-stage__fact">Vivado timing met · 5 / 5 board tests · T36 shows 0x5B</span>
               </a>
             </li>
             <li class="journey-stage" data-stage="4">
@@ -260,7 +260,7 @@
                 <span class="journey-stage__node" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" stroke="currentColor" stroke-width="1.7"/></svg></span>
                 <span class="journey-stage__status" data-status>gdsii</span>
                 <span class="journey-stage__title">sky130 layout</span>
-                <span class="journey-stage__fact">0.25 mm² · 0 DRC · 8.0 mW · f<sub>max</sub> ≈ 74 MHz</span>
+                <span class="journey-stage__fact">0.25 mm² · 0 routing errors · 8.0 mW · f<sub>max</sub> ≈ 74 MHz</span>
               </a>
             </li>
           </ol>
@@ -300,7 +300,7 @@
                   <li>18 of the 19 unit testbenches, T01–T40, extra and random programs</li>
                   <li>Board top: clock divider, reset synchroniser, debouncer, 7-segment</li>
                   <li>Mutation testing, cycle-trace viewer, waveform benches</li>
-                  <li>RSA enclave, secure channel, hardware debugger, Yosys and RTL-to-GDSII flow</li>
+                  <li>RSA enclave, secure channel, hardware debugger, Yosys, Vivado board build and RTL-to-GDSII flow</li>
                 </ul>
               </div>
             </div>
@@ -308,11 +308,11 @@
         </div>
 
         <figure class="figure-card glass-panel reveal">
-          <button type="button" class="figure-card__media" data-lightbox="assets/figures/overview.png" data-caption="Figure 1 · The project on one page: core blocks and control states, ADD R3, R3, R1 (0x46C8) and OUT 0x02, R3 (0xE702) followed through their cycles, the measured results, and the two-processor secure channel." aria-label="Enlarge Figure 1, the project on one page">
+          <button type="button" class="figure-card__media" data-lightbox="assets/figures/overview.png" data-caption="The project on one page: core blocks and control states, ADD R3, R3, R1 (0x46C8) and OUT 0x02, R3 (0xE702) followed through their cycles, the measured results, and the two-processor secure channel." aria-label="Enlarge: the project on one page">
             <img src="assets/figures/overview.png" width="2000" height="1120" loading="lazy" decoding="async" alt="Overview figure: processor blocks, two instructions split into bit fields and followed through FETCH, EXECUTE, WRITEBACK and MEM_IO, a results panel, and the two-processor RSA extension.">
             <span class="figure-card__zoom" aria-hidden="true">Enlarge</span>
           </button>
-          <figcaption><strong>Figure 1 · The project on one page.</strong> Two real instructions, <code>ADD R3, R3, R1</code> (<code>0x46C8</code>) and <code>OUT 0x02, R3</code> (<code>0xE702</code>), split into their bit fields and followed through the three cycles.</figcaption>
+          <figcaption><strong>The project on one page.</strong> Two real instructions, <code>ADD R3, R3, R1</code> (<code>0x46C8</code>) and <code>OUT 0x02, R3</code> (<code>0xE702</code>), split into their bit fields and followed through the three cycles.</figcaption>
         </figure>
       </div>
     </section>
@@ -323,7 +323,7 @@
         <header class="section__header reveal">
           <div class="section__num">02 · Team</div>
           <h2 class="section__title" id="team-title">Three owners, one repository</h2>
-          <p class="section__lead">The core modules follow the A / B / C split the specification prescribes, and each of us is examined on our own modules. Everything else was divided by subject so each member owns about a third of the 145 repository files: <strong>48, 48 and 49</strong>. Ownership was written down at M1 and enforced with <code>CODEOWNERS</code>. Select a member to see the full split.</p>
+          <p class="section__lead">The core modules follow the A / B / C split the specification prescribes, and each of us is examined on our own modules. Everything else was divided by subject. Ownership was written down at M1, in <code>doc/m1/team_and_ownership.md</code>. Select a member to see the full split.</p>
         </header>
 
         <div class="team-grid">
@@ -336,8 +336,7 @@
             <span class="team-card__badge">Member A · 133-23-0026</span>
             <span class="team-card__name">Abdul Qadeer</span>
             <span class="team-card__role">Fetch and decode · core integration · security enclave and debugger</span>
-            <span class="share-bar" aria-hidden="true"><span style="--share: 33.1%"></span></span>
-            <span class="team-card__files">48 of 145 files · View ownership →</span>
+            <span class="team-card__files">View ownership →</span>
           </button>
 
           <button type="button" class="team-card glass-panel reveal" data-stagger="1" data-team-member="B" style="--owner: var(--owner-b)">
@@ -349,8 +348,7 @@
             <span class="team-card__badge">Member B · 133-23-0031</span>
             <span class="team-card__name">Hitesh Kumar</span>
             <span class="team-card__role">Register file, ALU, flags · RSA engine · verification lead</span>
-            <span class="share-bar" aria-hidden="true"><span style="--share: 33.1%"></span></span>
-            <span class="team-card__files">48 of 145 files · View ownership →</span>
+            <span class="team-card__files">View ownership →</span>
           </button>
 
           <button type="button" class="team-card glass-panel reveal" data-stagger="2" data-team-member="C" style="--owner: var(--owner-c)">
@@ -361,15 +359,14 @@
             </span>
             <span class="team-card__badge">Member C · 033-23-0020</span>
             <span class="team-card__name">Afzal Khan</span>
-            <span class="team-card__role">Control unit, data memory, I/O · board top · build and CI</span>
-            <span class="share-bar" aria-hidden="true"><span style="--share: 33.8%"></span></span>
-            <span class="team-card__files">49 of 145 files · View ownership →</span>
+            <span class="team-card__role">Control unit, data memory, I/O · board top · build scripts</span>
+            <span class="team-card__files">View ownership →</span>
           </button>
         </div>
 
         <div class="subsection" id="push-order">
           <h3 class="subsection__title reveal">The merge order, replayed</h3>
-          <p class="subsection__desc reveal">One branch per module or feature, merged only through a reviewed pull request. The order <strong>C0 → B1 → C1 → A1 → B2 → C2 → A2</strong> was chosen so that CI is green after every merge, and we later replayed it on a fresh copy of the starter repository to prove it.</p>
+          <p class="subsection__desc reveal">The order <strong>C0 → B1 → C1 → A1 → B2 → C2 → A2</strong> was chosen so that each push only needs modules that are already there. The integration chart below shows how many tests passed after each push.</p>
 
           <div class="push-replay glass-panel reveal" id="push-replay" data-anim-scope>
             <div class="push-replay__head">
@@ -377,15 +374,15 @@
               <button type="button" class="pill-btn pill-btn--sm" id="push-replay-btn"><span>Replay pushes</span></button>
             </div>
             <ol class="push-track">
-              <li class="push" style="--owner: var(--owner-c)"><span class="push__id">C0</span><span class="push__what">repository, CI, stubs</span><span class="push__ci" data-ci>CI</span></li>
-              <li class="push" style="--owner: var(--owner-b)"><span class="push__id">B1</span><span class="push__what">datapath modules + testbenches</span><span class="push__ci" data-ci>CI</span></li>
-              <li class="push" style="--owner: var(--owner-c)"><span class="push__id">C1</span><span class="push__what">control, memory, I/O</span><span class="push__ci" data-ci>CI</span></li>
-              <li class="push push--key" style="--owner: var(--owner-a)"><span class="push__id">A1</span><span class="push__what">PC, decoder, integration: first whole programs</span><span class="push__ci" data-ci>CI</span></li>
-              <li class="push" style="--owner: var(--owner-b)"><span class="push__id">B2</span><span class="push__what">verification suite</span><span class="push__ci" data-ci>CI</span></li>
-              <li class="push" style="--owner: var(--owner-c)"><span class="push__id">C2</span><span class="push__what">board top</span><span class="push__ci" data-ci>CI</span></li>
-              <li class="push" style="--owner: var(--owner-a)"><span class="push__id">A2</span><span class="push__what">extension</span><span class="push__ci" data-ci>CI</span></li>
+              <li class="push" style="--owner: var(--owner-c)"><span class="push__id">C0</span><span class="push__what">repository, scripts, stubs</span><span class="push__ci" data-ci>tests</span></li>
+              <li class="push" style="--owner: var(--owner-b)"><span class="push__id">B1</span><span class="push__what">datapath modules + testbenches</span><span class="push__ci" data-ci>tests</span></li>
+              <li class="push" style="--owner: var(--owner-c)"><span class="push__id">C1</span><span class="push__what">control, memory, I/O</span><span class="push__ci" data-ci>tests</span></li>
+              <li class="push push--key" style="--owner: var(--owner-a)"><span class="push__id">A1</span><span class="push__what">PC, decoder, integration: first whole programs</span><span class="push__ci" data-ci>tests</span></li>
+              <li class="push" style="--owner: var(--owner-b)"><span class="push__id">B2</span><span class="push__what">verification suite</span><span class="push__ci" data-ci>tests</span></li>
+              <li class="push" style="--owner: var(--owner-c)"><span class="push__id">C2</span><span class="push__what">board top</span><span class="push__ci" data-ci>tests</span></li>
+              <li class="push" style="--owner: var(--owner-a)"><span class="push__id">A2</span><span class="push__what">extension</span><span class="push__ci" data-ci>tests</span></li>
             </ol>
-            <p class="push-replay__note" id="push-replay-note" aria-live="polite">After push A1, which brings the PC, the decoder and the <code>dsd8_cpu</code> integration, the unit testbenches jump from 7 to 11 and the conformance programs from 0 to 18 (README Figure 45).</p>
+            <p class="push-replay__note" id="push-replay-note" aria-live="polite">After push A1, which brings the PC, the decoder and the <code>dsd8_cpu</code> integration, the unit testbenches jump from 7 to 11 and the conformance programs from 0 to 18.</p>
           </div>
         </div>
 
@@ -393,19 +390,19 @@
           <h3 class="subsection__title reveal">Milestones, tagged in Git</h3>
           <p class="subsection__desc reveal">Milestone weeks follow the specification, from M1 at the end of week 11 to M6 in week 16. The extension, the synthesis work and the report came after M6.</p>
           <ol class="tag-timeline reveal">
-            <li><span class="tag-timeline__tag">m1</span><code>c87b694</code><span>ownership, microarchitecture, control-signal table, CI on stubs</span></li>
+            <li><span class="tag-timeline__tag">m1</span><code>c87b694</code><span>ownership, microarchitecture, control-signal table, empty module stubs</span></li>
             <li><span class="tag-timeline__tag">m2</span><code>dcf09f9</code><span>decoder, register file and ALU, each with its testbench</span></li>
             <li><span class="tag-timeline__tag">m3</span><code>822adbe</code><span>all modules written, <code>dsd8_cpu</code> integrated; T05, T01, T23 pass</span></li>
             <li><span class="tag-timeline__tag">m4</span><code>edb8d07</code><span>a testbench for every module, board top; T01–T30 pass</span></li>
             <li><span class="tag-timeline__tag">m5</span><code>96b005c</code><span>40 / 40 conformance, extra and random programs, mutation analysis</span></li>
-            <li><span class="tag-timeline__tag">final</span><code>4901867</code><span>board demonstration, design report, defence preparation</span></li>
+            <li><span class="tag-timeline__tag">final</span><code>4901867</code><span>board top in simulation, design report, defence preparation</span></li>
             <li class="is-ext"><span class="tag-timeline__tag">ext-enclave</span><code>59e2a9e</code><span>RSA engine and enclave</span></li>
             <li class="is-ext"><span class="tag-timeline__tag">ext-secure-channel</span><code>e6471b7</code><span>two-processor secure channel</span></li>
             <li class="is-ext"><span class="tag-timeline__tag">ext-debugger</span><code>c478f00</code><span>mode selector and hardware debugger</span></li>
           </ol>
           <p class="inline-actions reveal">
-            <button type="button" class="pill-btn pill-btn--sm" data-lightbox="assets/figures/gantt.png" data-caption="Figure 3 · Schedule by course week. Bar colour is the owner (A blue, B orange, C green, grey for the whole team); each diamond is a Git tag."><span>Open the Gantt chart</span></button>
-            <button type="button" class="pill-btn pill-btn--sm" data-lightbox="assets/figures/integration.png" data-caption="Figure 45 · Gradual integration, measured: tests passing after each member's push, replayed on a fresh copy of the starter repository."><span>Open the integration chart</span></button>
+            <button type="button" class="pill-btn pill-btn--sm" data-lightbox="assets/figures/gantt.png" data-caption="Schedule by course week. The letters show the owner; M1 to M6 are the milestones in the specification."><span>Open the Gantt chart</span></button>
+            <button type="button" class="pill-btn pill-btn--sm" data-lightbox="assets/figures/integration.png" data-caption="Tests passing after each member's push."><span>Open the integration chart</span></button>
           </p>
         </div>
       </div>
@@ -440,7 +437,7 @@
                 <li class="dev-step">
                   <div class="dev-step__top"><span class="dev-step__num">02</span><span class="dev-step__owner"><span class="owner-dot owner-dot--a"></span><span class="owner-dot owner-dot--b"></span><span class="owner-dot owner-dot--c"></span>m1</span></div>
                   <h4 class="dev-step__title">M1 · microarchitecture and control table</h4>
-                  <p class="dev-step__result">Control table for all 16 opcodes written on paper before any RTL; CI green on stubs.</p>
+                  <p class="dev-step__result">Control table for all 16 opcodes written on paper before any RTL.</p>
                 </li>
                 <li class="dev-step">
                   <div class="dev-step__top"><span class="dev-step__num">03</span><span class="dev-step__owner"><span class="owner-dot owner-dot--a"></span><span class="owner-dot owner-dot--b"></span><span class="owner-dot owner-dot--c"></span>m2–m3</span></div>
@@ -464,7 +461,7 @@
                 </li>
                 <li class="dev-step">
                   <div class="dev-step__top"><span class="dev-step__num">07</span><span class="dev-step__owner"><span class="owner-dot owner-dot--a"></span><span class="owner-dot owner-dot--b"></span><span class="owner-dot owner-dot--c"></span>final</span></div>
-                  <h4 class="dev-step__title">M6 · board demonstration and reports</h4>
+                  <h4 class="dev-step__title">M6 · board top and reports</h4>
                   <p class="dev-step__result"><code>tb_dsd8_top</code>: T36 leaves 0x5B (91) on the LEDs.</p>
                 </li>
                 <li class="dev-step">
@@ -475,12 +472,12 @@
                 <li class="dev-step">
                   <div class="dev-step__top"><span class="dev-step__num">09</span><span class="dev-step__owner">synth/</span></div>
                   <h4 class="dev-step__title">Yosys and FPGA</h4>
-                  <p class="dev-step__result"><code>dsd8_top</code> 238 LUTs (1.1 %); <code>dsd8_secure_top</code> 2 806 LUTs (13.5 %).</p>
+                  <p class="dev-step__result">Yosys maps <code>dsd8_top</code> to 238 LUTs. Vivado 2018.2 builds three designs for the Nexys 4 DDR, all with timing met, and all five board tests pass.</p>
                 </li>
                 <li class="dev-step">
                   <div class="dev-step__top"><span class="dev-step__num">10</span><span class="dev-step__owner">asic/</span></div>
                   <h4 class="dev-step__title">RTL to GDSII in sky130</h4>
-                  <p class="dev-step__result">0.25 mm², 6 736 cells, 0 DRC, setup slack +6.54 ns at 50 MHz.</p>
+                  <p class="dev-step__result">0.25 mm², 6 736 cells, 0 routing errors, setup slack +6.54 ns at 50 MHz.</p>
                 </li>
               </ol>
             </div>
@@ -507,7 +504,7 @@
 
         <div class="subsection">
           <h3 class="subsection__title reveal">Tool flow: from source to silicon</h3>
-          <p class="subsection__desc reveal">Every step is a script, so the same commands run on our laptops and in GitHub CI. Colour shows the stage group: <span class="legend-chip" style="--c: var(--st-fetch)">design &amp; simulate</span> <span class="legend-chip" style="--c: var(--st-memio)">check &amp; integrate</span> <span class="legend-chip" style="--c: var(--st-wb)">implement</span></p>
+          <p class="subsection__desc reveal">Every step is a script, so every member runs the same commands. Colour shows the stage group: <span class="legend-chip" style="--c: var(--st-fetch)">design &amp; simulate</span> <span class="legend-chip" style="--c: var(--st-memio)">check &amp; integrate</span> <span class="legend-chip" style="--c: var(--st-wb)">implement</span></p>
           <ol class="toolflow" id="toolflow">
             <li class="tool reveal" style="--c: var(--st-fetch)"><span class="tool__n">1</span><span class="tool__name">VS Code</span><span class="tool__verb">write</span><span class="tool__out">rtl/*.v · tests/*.asm</span></li>
             <li class="tool reveal" style="--c: var(--st-fetch)"><span class="tool__n">2</span><span class="tool__name">Icarus Verilog 12</span><span class="tool__verb">simulate</span><span class="tool__out">PASS / FAIL, .vcd</span></li>
@@ -518,7 +515,7 @@
             <li class="tool reveal" style="--c: var(--st-wb)"><span class="tool__n">7</span><span class="tool__name">Yosys 0.33</span><span class="tool__verb">synthesize</span><span class="tool__out">238 LUTs</span></li>
             <li class="tool reveal" style="--c: var(--st-wb)"><span class="tool__n">8</span><span class="tool__name">OpenROAD + sky130</span><span class="tool__verb">place &amp; route</span><span class="tool__out">+6.54 ns slack</span></li>
             <li class="tool reveal" style="--c: var(--st-wb)"><span class="tool__n">9</span><span class="tool__name">KLayout</span><span class="tool__verb">layout</span><span class="tool__out">dsd8_cpu.gds</span></li>
-            <li class="tool reveal" style="--c: var(--st-wb)"><span class="tool__n">10</span><span class="tool__name">Basys 3 board</span><span class="tool__verb">demo</span><span class="tool__out">LEDs = 0x5B</span></li>
+            <li class="tool reveal" style="--c: var(--st-wb)"><span class="tool__n">10</span><span class="tool__name">Vivado + Nexys 4 DDR</span><span class="tool__verb">build &amp; run</span><span class="tool__out">5 / 5 board tests</span></li>
           </ol>
           <details class="disclosure reveal">
             <summary>Versions and why each tool</summary>
@@ -526,18 +523,19 @@
               <table class="data-table">
                 <thead><tr><th scope="col">Tool</th><th scope="col">Version</th><th scope="col">Why this one</th></tr></thead>
                 <tbody>
-                  <tr><td>Icarus Verilog (<code>iverilog</code>, <code>vvp</code>)</td><td>12.0</td><td>free and scriptable, so the same commands run on laptops and in CI; 0.9.x is rejected by our batch files (bug #8)</td></tr>
+                  <tr><td>Icarus Verilog (<code>iverilog</code>, <code>vvp</code>)</td><td>12.0</td><td>free and scriptable, so every member runs the same commands; 0.9.x is rejected by our batch files (bug #8)</td></tr>
                   <tr><td>GTKWave</td><td>3.3 series (3.3.116 on Linux)</td><td>reads Icarus VCD files directly; saved signal groupings in <code>tb/*.gtkw</code></td></tr>
                   <tr><td>Verilator <code>--lint-only -Wall</code></td><td>distribution package</td><td>finds width mismatches, unused signals and inferred latches that simulation never complains about</td></tr>
                   <tr><td>Python 3</td><td>standard library only</td><td>the course tools were Python, so our scripts reuse them</td></tr>
-                  <tr><td>Git + GitHub (Actions, CODEOWNERS)</td><td>—</td><td>required by the course workflow, and it enforced our ownership rules</td></tr>
+                  <tr><td>Git + GitHub</td><td>—</td><td>required by the course workflow; milestones are tags, and GitHub Pages hosts this site</td></tr>
                   <tr><td>Yosys</td><td>0.33</td><td>open source, runs on Windows and Linux</td></tr>
+                  <tr><td>Vivado</td><td>2018.2</td><td>places, routes and times the design for the Artix-7 and programs the board</td></tr>
                   <tr><td>OpenROAD + SkyWater sky130</td><td>2022 build; <code>open_pdks.sky130a</code></td><td>a complete open RTL-to-GDSII flow</td></tr>
                   <tr><td>KLayout</td><td>Ubuntu 24.04 package (WSL)</td><td>writes the GDSII and renders the layout images</td></tr>
                 </tbody>
               </table>
             </div>
-            <p class="fine-print">We did not use ModelSim or EDA Playground: Icarus runs offline and inside CI with exactly the same scripts.</p>
+            <p class="fine-print">We did not use ModelSim or EDA Playground: Icarus runs offline, from scripts.</p>
           </details>
         </div>
       </div>
@@ -553,11 +551,11 @@
         </header>
 
         <figure class="figure-card glass-panel reveal">
-          <button type="button" class="figure-card__media" data-lightbox="assets/figures/architecture.png" data-caption="Figure 6 · The DSD-8 core, dsd8_cpu, at signal level. Every block is one RTL module coloured by its owner; grey blocks are the four pieces of glue logic in dsd8_cpu. Solid lines are data buses with widths, dashed purple lines are control from control_unit." aria-label="Enlarge Figure 6, the core datapath at signal level">
+          <button type="button" class="figure-card__media" data-lightbox="assets/figures/architecture.png" data-caption="The DSD-8 core, dsd8_cpu, at signal level. Every block is one RTL module coloured by its owner; grey blocks are the four pieces of glue logic in dsd8_cpu. Solid lines are data buses with widths, dashed purple lines are control from control_unit." aria-label="Enlarge: the core datapath at signal level">
             <img src="assets/figures/architecture.png" width="2000" height="1211" loading="lazy" decoding="async" alt="Signal-level datapath of dsd8_cpu: instr_memory, prog_counter, instr_decoder, register_file, alu, flags_reg, data_memory, io_bus and control_unit coloured by owner, with four glue blocks and the port map.">
             <span class="figure-card__zoom" aria-hidden="true">Enlarge</span>
           </button>
-          <figcaption><strong>Figure 6 · <code>dsd8_cpu</code> at signal level.</strong> Blocks are coloured by owner (<span class="owner-text owner-text--a">A</span> · <span class="owner-text owner-text--b">B</span> · <span class="owner-text owner-text--c">C</span>); the grey blocks are glue logic that belongs to no single module. Signal names match <code>rtl/dsd8_cpu.v</code>.</figcaption>
+          <figcaption><strong><code>dsd8_cpu</code> at signal level.</strong> Blocks are coloured by owner (<span class="owner-text owner-text--a">A</span> · <span class="owner-text owner-text--b">B</span> · <span class="owner-text owner-text--c">C</span>); the grey blocks are glue logic that belongs to no single module. Signal names match <code>rtl/dsd8_cpu.v</code>.</figcaption>
         </figure>
 
         <div class="two-up">
@@ -699,7 +697,7 @@ wire [8:0] sum9     = {1'b0, a} + {1'b0, b_eff} + subtract;</code></pre>
           <ol class="decision-grid">
             <li class="decision glass-panel reveal"><span>D1</span><strong>Multi-cycle FSM, 3 cycles per instruction</strong><p>One instruction in flight, so in-order retirement and trace alignment hold by construction; a natural place to wait for <code>io_ready</code>.</p></li>
             <li class="decision glass-panel reveal"><span>D2</span><strong>PC holds; the IMEM output acts as the IR</strong><p>The frozen <code>control_unit</code> has no IR-load output, and it saves 16 flip-flops.</p></li>
-            <li class="decision glass-panel reveal"><span>D3</span><strong>Data memory cleared by an <code>initial</code> block</strong><p><code>data_memory</code> has no reset port; works in simulation and on the FPGA, <em>not</em> in an ASIC (see Silicon).</p></li>
+            <li class="decision glass-panel reveal"><span>D3</span><strong>Data memory cleared by an <code>initial</code> block</strong><p><code>data_memory</code> has no reset port; works in simulation and at FPGA power-up, <em>not</em> in an ASIC. The board version also reads 0 after every reset (see Silicon).</p></li>
             <li class="decision glass-panel reveal"><span>D4</span><strong>Retire in the commit cycle, with a flags bypass</strong><p>All ten trace fields are valid in one cycle.</p></li>
             <li class="decision glass-panel reveal"><span>D5</span><strong>IN/OUT direction resolved in the glue</strong><p>The frozen <code>control_unit</code> port list has no <code>io_dir</code>.</p></li>
             <li class="decision glass-panel reveal"><span>D6</span><strong>I/O commits in the cycle <code>io_ready</code> rises (Mealy)</strong><p>Saves a register and a cycle on every I/O instruction.</p></li>
@@ -711,7 +709,7 @@ wire [8:0] sum9     = {1'b0, a} + {1'b0, b_eff} + subtract;</code></pre>
 
         <div class="subsection" id="why-three">
           <h3 class="subsection__title reveal">Why three cycles per instruction?</h3>
-          <p class="subsection__desc reveal">The question we expect first, answered honestly. Because D7 leaves PC-to-write-back as one combinational path, the two extra cycles do <strong>not</strong> buy a faster clock: a single-cycle version could run at about the same 74 MHz and retire one instruction per clock.</p>
+          <p class="subsection__desc reveal">The question we expect first, answered honestly. Because D7 leaves PC-to-write-back as one combinational path, the two extra cycles do <strong>not</strong> buy a faster clock: a single-cycle version could run at about the same clock and retire one instruction per clock.</p>
           <div class="tradeoff reveal">
             <div class="tradeoff__col tradeoff__col--buy">
               <h4>What the extra cycles buy</h4>
@@ -724,13 +722,13 @@ wire [8:0] sum9     = {1'b0, a} + {1'b0, b_eff} + subtract;</code></pre>
             <div class="tradeoff__col tradeoff__col--cost">
               <h4>What it costs, measured</h4>
               <div class="big-number"><span>3.056</span><small>average CPI over 59 programs</small></div>
-              <div class="big-number"><span>8.18</span><small>MIPS on the board at 25 MHz</small></div>
+              <div class="big-number"><span>8.18</span><small>MIPS at 25 MHz, calculated</small></div>
               <p>We accepted this for a first design whose main risk was correctness, not speed. The Results section shows the next steps: a 2-cycle FSM (CPI 2) and a 3-stage pipeline (about 2×).</p>
             </div>
           </div>
           <p class="inline-actions reveal">
-            <button type="button" class="pill-btn pill-btn--sm" data-lightbox="assets/figures/system-architecture.png" data-caption="Figure 7 · dsd8_top on the Basys 3. The core, its ROM and the I/O bus run on cpu_clk (100 MHz ÷ 4). The clock divider is never reset (bug #6), and reset passes through two flops in each clock domain."><span>Board-level system (Figure 7)</span></button>
-            <button type="button" class="pill-btn pill-btn--sm" data-lightbox="assets/figures/hierarchy.png" data-caption="Figure 9 · Module hierarchy of dsd8_top and dsd8_secure_top, with owners. The secure top instantiates two unchanged copies of the core."><span>Module hierarchy (Figure 9)</span></button>
+            <button type="button" class="pill-btn pill-btn--sm" data-lightbox="assets/figures/system-architecture.png" data-caption="The baseline design on the Nexys 4 DDR. Everything in the box is our Verilog. The core and the I/O bus run on the 25 MHz clock (100 MHz ÷ 4)."><span>Board-level system</span></button>
+            <button type="button" class="pill-btn pill-btn--sm" data-lightbox="assets/figures/hierarchy.png" data-caption="Module hierarchy of dsd8_top and dsd8_secure_top, with owners. The secure top instantiates two unchanged copies of the core."><span>Module hierarchy</span></button>
           </p>
         </div>
       </div>
@@ -874,18 +872,18 @@ wire [8:0] sum9     = {1'b0, a} + {1'b0, b_eff} + subtract;</code></pre>
 
         <div class="figure-pair">
           <figure class="figure-card glass-panel reveal">
-            <button type="button" class="figure-card__media" data-lightbox="assets/figures/rtl-t36-gtkwave.png" data-caption="Figure 11 · First ten instructions of T36 (13 × 7 by repeated addition), RTL simulation in GTKWave. state repeats 0 → 1 → 2 and the control enables appear only in state 2." aria-label="Enlarge Figure 11, T36 waveform">
+            <button type="button" class="figure-card__media" data-lightbox="assets/figures/rtl-t36-gtkwave.png" data-caption="First ten instructions of T36 (13 × 7 by repeated addition), RTL simulation in GTKWave. state repeats 0 → 1 → 2 and the control enables appear only in state 2." aria-label="Enlarge: T36 waveform">
               <img src="assets/figures/rtl-t36-gtkwave.png" width="1410" height="550" loading="lazy" decoding="async" alt="GTKWave capture of program T36: state cycling 0, 1, 2 with enables pulsing in state 2.">
               <span class="figure-card__zoom" aria-hidden="true">Enlarge</span>
             </button>
-            <figcaption><strong>Figure 11 · T36 in GTKWave.</strong> 51 instructions, 153 cycles; the LEDs end at <code>0101 1011</code> = 91 = 13 × 7.</figcaption>
+            <figcaption><strong>T36 in GTKWave.</strong> 51 instructions, 153 cycles; the LEDs end at <code>0101 1011</code> = 91 = 13 × 7.</figcaption>
           </figure>
           <figure class="figure-card glass-panel reveal" data-stagger="1">
-            <button type="button" class="figure-card__media" data-lightbox="assets/figures/rtl-t34-gtkwave.png" data-caption="Figure 12 · An OUT and an IN to the SLOW_ECHO device at port 0x40. The processor sits in state 3 (MEM_IO) with its request held and commits nothing until io_ready rises." aria-label="Enlarge Figure 12, T34 waveform">
+            <button type="button" class="figure-card__media" data-lightbox="assets/figures/rtl-t34-gtkwave.png" data-caption="An OUT and an IN to the SLOW_ECHO device at port 0x40. The processor sits in state 3 (MEM_IO) with its request held and commits nothing until io_ready rises." aria-label="Enlarge: T34 waveform">
               <img src="assets/figures/rtl-t34-gtkwave.png" width="1410" height="550" loading="lazy" decoding="async" alt="GTKWave capture of program T34: the CPU holds io_rd and io_wr high in state 3 until io_ready rises.">
               <span class="figure-card__zoom" aria-hidden="true">Enlarge</span>
             </button>
-            <figcaption><strong>Figure 12 · T34, the slow handshake.</strong> 369 of T34's 1 092 cycles are waits, so its CPI is 4.53.</figcaption>
+            <figcaption><strong>T34, the slow handshake.</strong> 369 of T34's 1 092 cycles are waits, so its CPI is 4.53.</figcaption>
           </figure>
         </div>
       </div>
@@ -897,7 +895,7 @@ wire [8:0] sum9     = {1'b0, a} + {1'b0, b_eff} + subtract;</code></pre>
         <header class="section__header reveal">
           <div class="section__num">06 · Core components</div>
           <h2 class="section__title" id="components-title">Eleven blocks, one at a time</h2>
-          <p class="section__lead">Every block of the core (<code>W1</code> to <code>W11</code>), each explained in plain English next to an animated cycle waveform. The real GTKWave captures of each module's unit testbench are in README §7.6 and reproducible with <code>python3 scripts/module_wave.py &lt;module&gt;</code>.</p>
+          <p class="section__lead">Every block of the core (<code>W1</code> to <code>W11</code>), each explained in plain English next to an animated cycle waveform. The GTKWave view of each module's unit testbench can be opened with <code>python3 scripts/module_wave.py &lt;module&gt;</code>.</p>
         </header>
 
         <div class="component-filter reveal" role="group" aria-label="Filter core components by group">
@@ -965,9 +963,9 @@ wire [8:0] sum9     = {1'b0, a} + {1'b0, b_eff} + subtract;</code></pre>
               <summary class="comp-part__label">7. Details &amp; sources</summary>
               <ul class="details-list">
                 <li>Size: 512 words by 16 bits, addresses <code>000</code> to <code>1FF</code>. The read is combinational, so no clock edge is needed for the word to appear.</li>
-                <li>The memory is loaded from a hex file at build time with <code>$readmemh</code>.</li>
+                <li>In simulation the memory is loaded from a hex file with <code>$readmemh</code>. The board version stores the program as constants, so Vivado cannot fail to find the file.</li>
                 <li>The test runner refuses any program over 512 words. An earlier 515-word program would have silently lost its last three words, which is why this check exists (<code>doc/bug_log.md</code>, entry 16).</li>
-                <li>Source: <code>rtl/instr_memory.v</code>; <code>doc/bug_log.md</code>; <code>README</code> §6.4 and Figure 31.</li>
+                <li>Source: <code>rtl/instr_memory.v</code>; <code>doc/bug_log.md</code>; <code>README</code> §4 and §15.</li>
               </ul>
             </details>
           </article>
@@ -1015,7 +1013,7 @@ wire [8:0] sum9     = {1'b0, a} + {1'b0, b_eff} + subtract;</code></pre>
                 <li>9-bit PC: addresses <code>000</code> to <code>1FF</code>. The increment wraps from <code>1FF</code> to <code>000</code>.</li>
                 <li>Synchronous reset, active low, to <code>000</code>.</li>
                 <li>While <code>pc_en</code> is low the PC holds. It stays low through an I/O wait.</li>
-                <li>Source: <code>rtl/prog_counter.v</code>; <code>README</code> §6.4 and Figure 22.</li>
+                <li>Source: <code>rtl/prog_counter.v</code>; <code>README</code> §4 and §14.1.</li>
               </ul>
             </details>
           </article>
@@ -1062,7 +1060,7 @@ wire [8:0] sum9     = {1'b0, a} + {1'b0, b_eff} + subtract;</code></pre>
               <ul class="details-list">
                 <li>Field positions: <code>opcode</code> bits 15 to 12; <code>rd</code>, or condition, bits 11 to 9; <code>rs1</code> bits 8 to 6; <code>rs2</code> bits 5 to 3; <code>imm8</code>, or port, bits 7 to 0; <code>addr9</code> bits 8 to 0; <code>io_dir</code> is bit 8, where <code>0</code> is IN and <code>1</code> is OUT.</li>
                 <li>The testbench checks all 65,536 possible words, plus 11 worked encodings.</li>
-                <li>Source: <code>rtl/instr_decoder.v</code>; <code>tb/tb_instr_decoder.v</code>; <code>README</code> §5 (encodings) and Figure 23.</li>
+                <li>Source: <code>rtl/instr_decoder.v</code>; <code>tb/tb_instr_decoder.v</code>; <code>README</code> §3.</li>
               </ul>
             </details>
           </article>
@@ -1109,7 +1107,7 @@ wire [8:0] sum9     = {1'b0, a} + {1'b0, b_eff} + subtract;</code></pre>
               <ul class="details-list">
                 <li>Eight registers of 8 bits each. Writes are synchronous; reads are combinational.</li>
                 <li>Reset is synchronous and clears all eight registers.</li>
-                <li>Source: <code>rtl/register_file.v</code>; <code>README</code> §6.4 and Figure 24; requirement R14.</li>
+                <li>Source: <code>rtl/register_file.v</code>; <code>README</code> §4; requirement R14.</li>
               </ul>
             </details>
           </article>
@@ -1158,7 +1156,7 @@ wire [8:0] sum9     = {1'b0, a} + {1'b0, b_eff} + subtract;</code></pre>
                 <li><code>V = 1</code> when <code>a[7]</code> equals <code>b_eff[7]</code> and <code>sum9[7]</code> differs from <code>a[7]</code>.</li>
                 <li>AND, OR and XOR give <code>C = 0</code> and <code>V = 0</code>.</li>
                 <li>The constrained-random ALU test ran 96,000 operand pairs, 12,000 per operation, with 0 mismatches (<code>doc/verification_report.md</code>).</li>
-                <li>Source: <code>rtl/alu.v</code>; <code>doc/verification_report.md</code>; <code>README</code> §6.5 (D8), §12 and Figure 25.</li>
+                <li>Source: <code>rtl/alu.v</code>; <code>doc/verification_report.md</code>; <code>README</code> §4, §5.2, §5.3 and §6.</li>
               </ul>
             </details>
           </article>
@@ -1205,7 +1203,7 @@ wire [8:0] sum9     = {1'b0, a} + {1'b0, b_eff} + subtract;</code></pre>
               <ul class="details-list">
                 <li>Four bits in the order <code>Z, N, C, V</code>. Reset clears them to <code>0000</code>. They change only when <code>flags_we</code> is high.</li>
                 <li>Branch tests: <code>BEQ</code> tests Z; <code>BNE</code> tests not Z; <code>BCS</code> tests C; <code>BCC</code> tests not C; <code>BMI</code> tests N; <code>BPL</code> tests not N; <code>BVS</code> tests V; <code>BVC</code> tests not V.</li>
-                <li>Source: <code>rtl/flags_reg.v</code>; <code>rtl/control_unit.v</code>; <code>README</code> §6.3, §7.2 and Figure 26.</li>
+                <li>Source: <code>rtl/flags_reg.v</code>; <code>rtl/control_unit.v</code>; <code>README</code> §5.2 and §5.3.</li>
               </ul>
             </details>
           </article>
@@ -1252,7 +1250,7 @@ wire [8:0] sum9     = {1'b0, a} + {1'b0, b_eff} + subtract;</code></pre>
               <ul class="details-list">
                 <li>The control-signal table lists the value of every control signal for all 16 opcodes (<code>doc/m1/control_signal_table.md</code>).</li>
                 <li>In the repository's timing trace, an OUT to the slow echo port takes 5 cycles with 2 waits, and an IN from it takes 10 cycles with 7 waits. Nothing is committed while waiting (<code>doc/timing_guide.md</code>).</li>
-                <li>Source: <code>rtl/control_unit.v</code>; <code>doc/m1/control_signal_table.md</code>; <code>doc/timing_guide.md</code>; <code>README</code> §6.3, Figures 8, 28 and 29.</li>
+                <li>Source: <code>rtl/control_unit.v</code>; <code>doc/m1/control_signal_table.md</code>; <code>doc/timing_guide.md</code>; <code>README</code> §4 and Figure 3.</li>
               </ul>
             </details>
           </article>
@@ -1298,9 +1296,9 @@ wire [8:0] sum9     = {1'b0, a} + {1'b0, b_eff} + subtract;</code></pre>
               <summary class="comp-part__label">7. Details &amp; sources</summary>
               <ul class="details-list">
                 <li>256 bytes, addresses <code>00</code> to <code>FF</code>. Writes are synchronous and reads are combinational. The memory has no reset port.</li>
-                <li>An <code>initial</code> block clears the array, so it starts at zero in simulation and on the FPGA. A later reset does not clear it, so requirement R16 is only <strong>partly met</strong>.</li>
-                <li>ASIC finding: in silicon the 2,048 memory flip-flops power up unknown. On the routed gate-level netlist, 17 programs failed because each one read data memory before writing it. The fix is a reset-driven or boot-time clear (<code>README</code> §9; <code>doc/yosys_asic_guide.md</code>).</li>
-                <li>Source: <code>rtl/data_memory.v</code>; <code>README</code> §9, Figure 27; <code>doc/yosys_asic_guide.md</code>.</li>
+                <li>An <code>initial</code> block clears the array, so it starts at zero in simulation and on the FPGA. In the original <code>rtl/</code> a later reset does not clear it, so requirement R16 is <strong>partly met</strong> there. The board version reads 0 after every reset.</li>
+                <li>ASIC finding: in silicon the 2,048 memory flip-flops power up unknown. On the routed gate-level netlist, 17 programs failed because each one read data memory before writing it. The fix is a reset-driven or boot-time clear (<code>README</code> §5.4; <code>doc/yosys_asic_guide.md</code>).</li>
+                <li>Source: <code>rtl/data_memory.v</code>; <code>README</code> §15; <code>doc/yosys_asic_guide.md</code>.</li>
               </ul>
             </details>
           </article>
@@ -1349,7 +1347,7 @@ wire [8:0] sum9     = {1'b0, a} + {1'b0, b_eff} + subtract;</code></pre>
                 <li>A read of an unmapped port returns <code>00</code>, and a write to one is discarded.</li>
                 <li>Board ports: <code>0x00</code> switches (read); <code>0x01</code> buttons (read, five bits: up, down, left, right, centre); <code>0x02</code> LEDs (write); <code>0x10</code> seven-segment value (write); <code>0x11</code> seven-segment enables (write).</li>
                 <li>In simulation, SLOW_ECHO answers after 0 to 7 random stall cycles. The testbench fails if it never stalls (<code>tb/tb_dsd8_cpu.v</code>).</li>
-                <li>Source: <code>rtl/io_bus.v</code>; <code>tb/tb_dsd8_cpu.v</code>; <code>README</code> §5 (port map) and Figure 30.</li>
+                <li>Source: <code>rtl/io_bus.v</code>; <code>tb/tb_dsd8_cpu.v</code>; <code>README</code> §5.6 and Figure 9.</li>
               </ul>
             </details>
           </article>
@@ -1397,7 +1395,7 @@ wire [8:0] sum9     = {1'b0, a} + {1'b0, b_eff} + subtract;</code></pre>
                 <li>Cycles = <code>3 × instructions + I/O wait cycles</code>. T34: <code>3 × 241 + 369 = 1,092</code> cycles. T36 runs 51 instructions in 153 cycles.</li>
                 <li>Average CPI 3.056 over 59 programs; 8.18 MIPS at 25 MHz.</li>
                 <li>Simulation runs at 100 MHz, so a cycle is 10 ns there. On the board a cycle is 40 ns (<code>doc/timing_guide.md</code>).</li>
-                <li>Source: <code>rtl/dsd8_cpu.v</code>; <code>doc/timing_guide.md</code>; <code>README</code> §6.1, §7 and §13.</li>
+                <li>Source: <code>rtl/dsd8_cpu.v</code>; <code>doc/timing_guide.md</code>; <code>README</code> §4, §5 and §7.</li>
               </ul>
             </details>
           </article>
@@ -1413,7 +1411,7 @@ wire [8:0] sum9     = {1'b0, a} + {1'b0, b_eff} + subtract;</code></pre>
             </header>
             <div class="comp-part">
               <span class="comp-part__label">1. Context</span>
-              <p class="comp-part__body">The board has a 100 MHz clock, push buttons that bounce, switches, LEDs and a four-digit display. The board top connects all of this to the processor.</p>
+              <p class="comp-part__body">The board has a 100 MHz clock, push buttons that bounce, switches, LEDs and an eight-digit display, of which we use four. The board top connects all of this to the processor.</p>
             </div>
             <div class="comp-part">
               <span class="comp-part__label">2. Function</span>
@@ -1446,8 +1444,8 @@ wire [8:0] sum9     = {1'b0, a} + {1'b0, b_eff} + subtract;</code></pre>
                 <li>Debouncer: five buttons, each with a 2<sup>20</sup>-cycle counter, about 10.5 ms at 100 MHz.</li>
                 <li>Seven-segment driver: a 17-bit refresh counter. Its top two bits pick the digit, so each digit lasts 2<sup>15</sup> cycles, about 0.33 ms, and the full four-digit scan takes 2<sup>17</sup> cycles, about 1.31 ms.</li>
                 <li>Board top ports: <code>0x00</code> switches, <code>0x01</code> buttons, <code>0x02</code> LEDs, <code>0x10</code> segment value, <code>0x11</code> segment enables.</li>
-                <li>FPGA size: <code>dsd8_top</code> uses 238 LUTs, 1.1 %.</li>
-                <li>Source: <code>rtl/dsd8_top.v</code>; <code>rtl/btn_debounce.v</code>; <code>rtl/seg7_driver.v</code>; <code>README</code> §6.2 and §18; <code>doc/demo_guide.md</code>.</li>
+                <li>FPGA size: 238 LUTs in Yosys. The Vivado board build uses 191 LUTs with T36 as its program and 590 with T38.</li>
+                <li>Source: <code>rtl/dsd8_top.v</code>; <code>rtl/btn_debounce.v</code>; <code>rtl/seg7_driver.v</code>; <code>README</code> §15 and §16; <code>doc/demo_guide.md</code>.</li>
               </ul>
             </details>
           </article>
@@ -1506,7 +1504,7 @@ wire [8:0] sum9     = {1'b0, a} + {1'b0, b_eff} + subtract;</code></pre>
               <li class="tb is-pass" data-group="ext"><code>tb_dsd8_secure_top</code><span class="tb__what">wrong keys keep the channel closed; correct keys exchange only ciphertext</span></li>
               <li class="tb is-pass" data-group="ext"><code>tb_dsd8_secure_debug</code><span class="tb__what">both processors boot in DEBUG mode and pass 8 on-chip checks</span></li>
             </ul>
-            <p class="tb-runner__note">A replay of recorded results (README §12), not a live simulation. Legend: <span class="legend-chip" style="--c: var(--st-fetch)">core</span> <span class="legend-chip" style="--c: var(--st-exec)">system</span> <span class="legend-chip" style="--c: var(--st-memio)">extension</span></p>
+            <p class="tb-runner__note">A replay of recorded results (README §6), not a live simulation. Legend: <span class="legend-chip" style="--c: var(--st-fetch)">core</span> <span class="legend-chip" style="--c: var(--st-exec)">system</span> <span class="legend-chip" style="--c: var(--st-memio)">extension</span></p>
           </div>
         </div>
 
@@ -1609,7 +1607,7 @@ wire [8:0] sum9     = {1'b0, a} + {1'b0, b_eff} + subtract;</code></pre>
                 <tr data-status="met"><th scope="row">R13</th><td>in-order retirement, each instruction once</td><td>one instruction in flight; retire in the commit cycle</td><td>tb_dsd8_cpu, every conformance diff</td><td><span class="badge badge--ok">met</span></td></tr>
                 <tr data-status="met"><th scope="row">R14</th><td>a read in the write cycle returns the old value</td><td>no write-through path</td><td>tb_register_file, M17</td><td><span class="badge badge--ok">met</span></td></tr>
                 <tr data-status="met"><th scope="row">R15</th><td>one 9-bit adder for ADD, SUB, CMP; C = 1 means no borrow</td><td><code>sum9 = a + b_eff + sub</code></td><td>tb_alu_random, M02, M04</td><td><span class="badge badge--ok">met</span></td></tr>
-                <tr data-status="partly" class="is-flagged"><th scope="row">R16</th><td>data memory cleared on reset</td><td>no reset port, so cleared <strong>once, at power-up</strong>, by an <code>initial</code> block; a later reset does not clear it, and an ASIC has no initial values</td><td>tb_data_memory, T09, M10 (power-up only)</td><td><span class="badge badge--warn">partly met</span></td></tr>
+                <tr data-status="partly" class="is-flagged"><th scope="row">R16</th><td>data memory cleared on reset</td><td>no reset port, so cleared <strong>once, at power-up</strong>, by an <code>initial</code> block; a later reset does not clear it, and an ASIC has no initial values. The board version in <code>fpga/nexys4ddr</code> reads 0 after every reset</td><td>tb_data_memory, T09, M10 (power-up only)</td><td><span class="badge badge--warn">partly met</span></td></tr>
                 <tr data-status="met"><th scope="row">R17</th><td>branch from <code>cond</code> and flags; PC loads only if taken</td><td>branch mux in <code>control_unit</code></td><td>tb_control_unit (8 × 16), T24–T26, M12</td><td><span class="badge badge--ok">met</span></td></tr>
                 <tr data-status="met"><th scope="row">R18</th><td>ST data from rd, address from rs1</td><td>read-port-2 select (glue 2)</td><td>T11, T12, X06, M05</td><td><span class="badge badge--ok">met</span></td></tr>
                 <tr data-status="met"><th scope="row">R19</th><td>request and data stable until ready</td><td>MEM_IO holds the request; enables gated by <code>io_ready</code></td><td>tb_io_bus, tb_dsd8_cpu</td><td><span class="badge badge--ok">met</span></td></tr>
@@ -1638,7 +1636,6 @@ wire [8:0] sum9     = {1'b0, a} + {1'b0, b_eff} + subtract;</code></pre>
                 <tr><td>Specification Appendix B samples</td><td>course staff</td><td><span class="badge badge--ok">both identical</span></td></tr>
                 <tr><td><code>tb/tb_alu_example.v</code></td><td>course staff</td><td>pass, after fixing a Verilog-2005 error in the supplied file (bug #1)</td></tr>
                 <tr><td><code>sim/peripherals.v</code> (UART, timer, SLOW_ECHO)</td><td>course staff</td><td>used by every I/O test; 369 stall cycles handled in T34</td></tr>
-                <tr><td>GitHub CI workflow from the kick-off</td><td>course staff</td><td>green after every step of the push order</td></tr>
                 <tr><td>Official instructor T01–T40 suite</td><td>course staff</td><td><span class="badge badge--warn">pending</span> our T01–T40 use the same names, so the official files drop straight in</td></tr>
                 <tr><td>Partner-team design review</td><td>partner team</td><td><span class="badge badge--warn">pending</span> our own review is in <code>doc/design_review.md</code></td></tr>
               </tbody>
@@ -1781,7 +1778,7 @@ wire [8:0] sum9     = {1'b0, a} + {1'b0, b_eff} + subtract;</code></pre>
             <aside class="callout reveal"><strong>What this check is.</strong> A <strong>key-consistency check</strong>: B's challenge comes back right only if A's private key and B's private key are both right, so one round trip catches a wrongly set key on either board, and the channel stays closed until both are right. Full exchange: <strong>5 392 cycles = 215.68 µs</strong> at 25 MHz, 14 RSA operations, 22 mailbox bytes.</aside>
             <aside class="callout callout--warn reveal" data-stagger="1"><strong>What it is not.</strong> It is <strong>not</strong> mutual authentication. Only B verifies anything; A trusts B's verdict, and anyone who knows A's public key could produce Enc_A(0x600D). The challenge is predictable (attempt number mod 8; the first attempt always uses 0x4A0B), so a recorded answer could be replayed.</aside>
           </div>
-          <p class="inline-actions reveal"><button type="button" class="pill-btn pill-btn--sm" data-lightbox="assets/figures/protocol.png" data-caption="Figure 33 · The secure-channel protocol: public keys, key-consistency check (B checks, A trusts B's verdict), then data always encrypted with the receiver's public key."><span>Open Figure 33</span></button></p>
+          <p class="inline-actions reveal"><button type="button" class="pill-btn pill-btn--sm" data-lightbox="assets/figures/protocol.png" data-caption="The secure-channel protocol: public keys, key-consistency check (B checks, A trusts B's verdict), then data always encrypted with the receiver's public key."><span>Open the protocol diagram</span></button></p>
         </div>
 
         <div class="subsection" id="engine">
@@ -1916,17 +1913,17 @@ wire [8:0] sum9     = {1'b0, a} + {1'b0, b_eff} + subtract;</code></pre>
           <h3 class="subsection__title reveal">The hardware blocks and what they cost</h3>
           <div class="data-table-wrap glass-panel reveal">
             <table class="data-table">
-              <caption class="sr-only">Extension FPGA cost, Yosys 0.33 synth_xilinx -family xc7 -flatten</caption>
+              <caption class="sr-only">Extension FPGA cost of the original rtl folder, Yosys 0.33 synth_xilinx -family xc7 -flatten</caption>
               <thead><tr><th scope="col">Module</th><th scope="col">Owner</th><th scope="col">LUTs</th><th scope="col">FF</th><th scope="col">CARRY4</th><th scope="col">For scale</th></tr></thead>
               <tbody>
                 <tr><td><code>rsa_modexp</code></td><td><span class="owner-text owner-text--b">B</span></td><td>297</td><td>144</td><td>24</td><td>about 1.2× the whole core (238 LUTs)</td></tr>
                 <tr><td><code>rsa_enclave</code> (incl. engine + debugger)</td><td><span class="owner-text owner-text--a">A</span></td><td>847</td><td>523</td><td>45</td><td>debugger and key registers cost about twice the engine</td></tr>
                 <tr><td><code>cpu_mailbox</code></td><td><span class="owner-text owner-text--c">C</span></td><td>32</td><td>20</td><td>0</td><td>never stalls; 22 bytes per full exchange</td></tr>
-                <tr><td><code>dsd8_secure_top</code></td><td><span class="owner-text owner-text--a">A</span></td><td>2 806</td><td>1 445</td><td>146</td><td>13.5 % of the Artix-7 xc7a35t</td></tr>
+                <tr><td><code>dsd8_secure_top</code></td><td><span class="owner-text owner-text--a">A</span></td><td>2 806</td><td>1 445</td><td>146</td><td>Yosys count; the Vivado board build uses 2 581 LUTs</td></tr>
               </tbody>
             </table>
           </div>
-          <p class="fine-print reveal">The engine's multiply step chains a compare-subtract, an add and a second compare-subtract on 17-bit values in one clock, so it is the enclave's likely critical path. Static timing has not yet been run on the enclave; on the board it runs on the same 25 MHz clock as the processors.</p>
+          <p class="fine-print reveal">The engine's multiply step chains a compare-subtract, an add and a second compare-subtract on 17-bit values in one clock, so we expected it to be the slowest path. Vivado showed otherwise: the slowest core path of the RSA design needs 15.80 ns and runs from processor B's program counter, through its register file, into the enclave's error check. At 25 MHz there are 40 ns, so 24.197 ns are left. The counts in this table are Yosys numbers for the original <code>rtl/</code> folder.</p>
         </div>
 
         <div class="subsection">
@@ -1978,7 +1975,7 @@ wire [8:0] sum9     = {1'b0, a} + {1'b0, b_eff} + subtract;</code></pre>
                 <li><code>RES 0x5A</code> and <code>0x5B</code> hold the result. <code>PN 0x5C</code> and <code>0x5D</code> hold the peer's modulus. <code>PE 0x5E</code> and <code>0x5F</code> hold the peer's exponent.</li>
                 <li><code>STATUS 0x59</code>: bit 0 busy, bit 1 done, bit 2 error, bit 3 locked, bit 4 debug mode.</li>
                 <li>Error codes: 1 modulus below 2; 2 message not below the modulus; 3 command while busy; 4 key write while locked; 5 debug access in SECURE mode; 6 deposit while running.</li>
-                <li>Source: <code>rtl/rsa_enclave.v</code> (407 lines); <code>README</code> §8.5; <code>doc/security_enclave.md</code>; <code>doc/rsa_wave_guide.md</code>, views 1 and 4.</li>
+                <li>Source: <code>rtl/rsa_enclave.v</code> (407 lines); <code>README</code> §10.2; <code>doc/security_enclave.md</code>; <code>doc/rsa_wave_guide.md</code>, views 1 and 4.</li>
               </ul>
             </details>
           </article>
@@ -2027,7 +2024,7 @@ wire [8:0] sum9     = {1'b0, a} + {1'b0, b_eff} + subtract;</code></pre>
                 <li>At 25 MHz on the board, 306 cycles take 12.2 µs and 530 cycles take 21.2 µs (<code>doc/rsa_wave_guide.md</code>).</li>
                 <li>For <code>E = 3</code>, the last 14 steps, which are 238 of the 306 cycles, cannot change <code>res</code>. This is a design note, not a feature.</li>
                 <li>Key A's public exponent is 17, written <code>0x0011</code>.</li>
-                <li>Source: <code>rtl/rsa_modexp.v</code>; <code>doc/rsa_wave_guide.md</code>, sections 2 and 3; <code>README</code> §8.6 and Figure 34.</li>
+                <li>Source: <code>rtl/rsa_modexp.v</code>; <code>doc/rsa_wave_guide.md</code>, sections 2 and 3; <code>README</code> §10.1 and Figures 16 and 18.</li>
               </ul>
             </details>
           </article>
@@ -2075,7 +2072,7 @@ wire [8:0] sum9     = {1'b0, a} + {1'b0, b_eff} + subtract;</code></pre>
                 <li>With both keys right the first time, the mailbox carries 22 bytes.</li>
                 <li>The full key check and data exchange takes 5,392 cycles, which is 215.68 µs at 25 MHz, with 14 RSA operations.</li>
                 <li>The low byte of D is entered on switches. Processor A uses <code>SW0</code> to <code>SW7</code>, with the correct value <code>0x71</code>. Processor B uses <code>SW8</code> to <code>SW14</code>, with the correct value <code>0x2B</code>. <code>BTNC</code> retries the check. With a wrong byte, B answers <code>Enc_A(0x0BAD)</code> and the board shows <code>EE</code>.</li>
-                <li>Source: <code>doc/security_enclave.md</code>; <code>README</code> §8.3 and Figure 33; <code>rtl/dsd8_secure_top.v</code>; <code>fpga/basys3_secure.xdc</code> for the switch pins.</li>
+                <li>Source: <code>doc/security_enclave.md</code>; <code>README</code> §10.4 and §12.4; <code>rtl/dsd8_secure_top.v</code>; <code>fpga/nexys4ddr/constraints/nexys4ddr_secure.xdc</code> for the switch pins.</li>
               </ul>
             </details>
           </article>
@@ -2124,7 +2121,7 @@ wire [8:0] sum9     = {1'b0, a} + {1'b0, b_eff} + subtract;</code></pre>
                 <li><code>STATUS</code> bits: bit 0 <code>rx_valid</code>, bit 1 <code>tx_full</code>, bit 2 <code>overflow</code>.</li>
                 <li>Reads never stall, and the port is always ready.</li>
                 <li>Processors A and B use the same port numbers on their own buses. Each side's <code>TX</code> feeds the other side's <code>RX</code>.</li>
-                <li>Source: <code>rtl/cpu_mailbox.v</code>; <code>doc/security_enclave.md</code>; <code>README</code> §8.4 and Figure 35.</li>
+                <li>Source: <code>rtl/cpu_mailbox.v</code>; <code>doc/security_enclave.md</code>; <code>README</code> §10.4.</li>
               </ul>
             </details>
           </article>
@@ -2173,7 +2170,7 @@ wire [8:0] sum9     = {1'b0, a} + {1'b0, b_eff} + subtract;</code></pre>
                 <li>In DEBUG mode the RES read never waits, so the program polls STATUS instead.</li>
                 <li>The self-test runs eight known-answer vectors: test key T1 (<code>N = 0xB7CD</code>) encrypt and decrypt, test key T2 (<code>N = 0xAEAF</code>) encrypt and decrypt, an exponent of <code>FFFF</code>, an exponent with only its top bit set (<code>8000</code>), a <code>0x8001</code> modulus, and an illegal modulus. The demo keys A and B are never used, so no real private key is visible in DEBUG mode (bug #18 fix, checked by D12).</li>
                 <li>A complete eight-check debug session takes 9,093 cycles.</li>
-                <li>Source: <code>rtl/rsa_enclave.v</code>; <code>tb/tb_rsa_debug.v</code>; <code>doc/rsa_wave_guide.md</code>, views 5 to 7; <code>doc/security_enclave.md</code>; <code>README</code> §8.9–8.10, Figures 40–42.</li>
+                <li>Source: <code>rtl/rsa_enclave.v</code>; <code>tb/tb_rsa_debug.v</code>; <code>doc/rsa_wave_guide.md</code>, views 5 to 7; <code>doc/security_enclave.md</code>; <code>README</code> §10.3 and §12.3, Figures 19 to 21.</li>
               </ul>
             </details>
           </article>
@@ -2212,18 +2209,18 @@ wire [8:0] sum9     = {1'b0, a} + {1'b0, b_eff} + subtract;</code></pre>
           </details>
           <div class="figure-pair">
             <figure class="figure-card glass-panel reveal">
-              <button type="button" class="figure-card__media" data-lightbox="assets/figures/wave-rsa-modexp.png" data-caption="Figure 34 · rsa_modexp alone: 2^17 mod 0xEC4B, bit by bit. b is squared every bit; res changes only on the two 1-bits; the result 276A = 10 090." aria-label="Enlarge Figure 34">
+              <button type="button" class="figure-card__media" data-lightbox="assets/figures/wave-rsa-modexp.png" data-caption="rsa_modexp alone: 2^17 mod 0xEC4B, bit by bit. b is squared every bit; res changes only on the two 1-bits; the result 276A = 10 090." aria-label="Enlarge figure">
                 <img src="assets/figures/wave-rsa-modexp.png" width="1700" height="462" loading="lazy" decoding="async" alt="GTKWave capture of the rsa_modexp unit testbench computing 2 to the 17th mod 0xEC4B.">
                 <span class="figure-card__zoom" aria-hidden="true">Enlarge</span>
               </button>
-              <figcaption><strong>Figure 34 · the engine alone.</strong> 2<sup>17</sup> mod 0xEC4B = 0x276A.</figcaption>
+              <figcaption><strong>The engine alone.</strong> 2<sup>17</sup> mod 0xEC4B = 0x276A.</figcaption>
             </figure>
             <figure class="figure-card glass-panel reveal" data-stagger="1">
-              <button type="button" class="figure-card__media" data-lightbox="assets/figures/rsa-breakpoint.png" data-caption="Figure 40 · DEBUG mode: a breakpoint at 8 exponent bits left. dbg_bp_hit, dbg_halted and dbg_hold rise and every engine register freezes (res 8404, b_power E381) while the CPU polls DBG_STATUS." aria-label="Enlarge Figure 40">
+              <button type="button" class="figure-card__media" data-lightbox="assets/figures/rsa-breakpoint.png" data-caption="DEBUG mode: a breakpoint at 8 exponent bits left. dbg_bp_hit, dbg_halted and dbg_hold rise and every engine register freezes (res 8404, b_power E381) while the CPU polls DBG_STATUS." aria-label="Enlarge figure">
                 <img src="assets/figures/rsa-breakpoint.png" width="1608" height="952" loading="lazy" decoding="async" alt="GTKWave capture of the debugger halting the RSA engine at a breakpoint.">
                 <span class="figure-card__zoom" aria-hidden="true">Enlarge</span>
               </button>
-              <figcaption><strong>Figure 40 · a breakpoint.</strong> The engine freezes with <code>res</code> = 8404.</figcaption>
+              <figcaption><strong>A breakpoint.</strong> The engine freezes with <code>res</code> = 8404.</figcaption>
             </figure>
           </div>
         </div>
@@ -2258,7 +2255,6 @@ wire [8:0] sum9     = {1'b0, a} + {1'b0, b_eff} + subtract;</code></pre>
                 <li><strong>Textbook RSA.</strong> No padding: deterministic and malleable.</li>
                 <li><strong>Small secret.</strong> Only 8 bits of A's and 7 bits of B's private exponent are on the switches.</li>
                 <li><strong>Message size.</strong> A word must be smaller than the receiver's modulus (B accepts only values below 0xD987; larger ones raise error 2).</li>
-                <li><strong>Enclave timing</strong> has not been signed off.</li>
               </ul>
             </div>
           </div>
@@ -2270,15 +2266,15 @@ wire [8:0] sum9     = {1'b0, a} + {1'b0, b_eff} + subtract;</code></pre>
     <section class="section" id="silicon" aria-labelledby="silicon-title">
       <div class="container">
         <header class="section__header reveal">
-          <div class="section__num">09 · Synthesis, FPGA &amp; RTL-to-GDSII</div>
-          <h2 class="section__title" id="silicon-title">From netlist to a routed chip</h2>
-          <p class="section__lead">The core was synthesised for the Basys 3 and then taken through a complete open-source RTL-to-GDSII flow in SkyWater 130 nm. Simulating the routed netlist found the one thing simulation and the FPGA had hidden.</p>
+          <div class="section__num">09 · Synthesis, board &amp; RTL-to-GDSII</div>
+          <h2 class="section__title" id="silicon-title">From netlist to a working board and a chip layout</h2>
+          <p class="section__lead">Yosys shows what the Verilog turns into. Vivado then places and routes it on the Artix-7 of a Nexys 4 DDR, where all five tests gave the result the simulation had predicted. The same core also went through an open-source chip layout flow in SkyWater 130 nm.</p>
         </header>
 
         <div class="silicon-grid">
           <div class="cell-chart glass-panel reveal" id="cell-chart">
             <h3 class="panel-title">Generic cell counts per module</h3>
-            <p class="fine-print">Yosys generic synthesis. The data memory dominates by an order of magnitude because generic synthesis builds it from 2 048 flip-flops; on the FPGA it maps to LUT-RAM.</p>
+            <p class="fine-print">Yosys generic synthesis. The data memory dominates by an order of magnitude because generic synthesis builds it from 2 048 flip-flops; on the FPGA it maps to LUT-RAM. As a check, we ran the processor synthesised to gates on all 42 + 17 programs, and every trace matched the Verilog.</p>
             <ul class="hbar-list" aria-label="Cells per module">
               <li style="--v: 100%"><span class="hbar__name">data_memory</span><span class="hbar"><span></span></span><span class="hbar__val">4 648 <small>· 2 048 FF</small></span></li>
               <li style="--v: 8.89%"><span class="hbar__name">btn_debounce</span><span class="hbar"><span></span></span><span class="hbar__val">413 <small>· 115 FF</small></span></li>
@@ -2298,25 +2294,146 @@ wire [8:0] sum9     = {1'b0, a} + {1'b0, b_eff} + subtract;</code></pre>
           <div class="silicon-side">
             <div class="fpga-cards">
               <div class="fpga-card glass-panel reveal">
-                <span class="mono-label">Basys 3 · dsd8_top</span>
-                <span class="fpga-card__big">238 <small>LUTs</small></span>
-                <span class="meter" aria-hidden="true"><span style="--v: 1.1%"></span></span>
-                <span class="fpga-card__sub">1.1 % · 236 FF · 34 CARRY4 · 8 LUT-RAM</span>
+                <span class="mono-label">Vivado · baseline with T38</span>
+                <span class="fpga-card__big">590 <small>LUTs</small></span>
+                <span class="meter" aria-hidden="true"><span style="--v: 0.93%"></span></span>
+                <span class="fpga-card__sub">0.93 % of xc7a100t · 558 FF · 42 CARRY4 · 1 block RAM</span>
               </div>
               <div class="fpga-card glass-panel reveal" data-stagger="1">
-                <span class="mono-label">Basys 3 · dsd8_secure_top</span>
-                <span class="fpga-card__big">2 806 <small>LUTs</small></span>
-                <span class="meter" aria-hidden="true"><span style="--v: 13.5%"></span></span>
-                <span class="fpga-card__sub">13.5 % · 1 445 FF · 146 CARRY4 · 16 LUT-RAM</span>
+                <span class="mono-label">Vivado · two processors + RSA</span>
+                <span class="fpga-card__big">2 581 <small>LUTs</small></span>
+                <span class="meter" aria-hidden="true"><span style="--v: 4.07%"></span></span>
+                <span class="fpga-card__sub">4.07 % of xc7a100t · 1 986 FF · 107 CARRY4 · 0 DSP</span>
               </div>
             </div>
             <figure class="figure-card glass-panel reveal">
-              <button type="button" class="figure-card__media" data-lightbox="assets/figures/yosys-prog-counter.png" data-caption="Figure 43 · prog_counter after proc; opt; show: one 9-bit $add for PC + 1, one $mux for the branch target and one $sdffe register — exactly the three lines of RTL and nothing more." aria-label="Enlarge Figure 43">
+              <button type="button" class="figure-card__media" data-lightbox="assets/figures/yosys-prog-counter.png" data-caption="Prog_counter after proc; opt; show: one 9-bit $add for PC + 1, one $mux for the branch target and one $sdffe register — exactly the three lines of RTL and nothing more." aria-label="Enlarge figure">
                 <img src="assets/figures/yosys-prog-counter.png" width="1400" height="525" loading="lazy" decoding="async" alt="Yosys schematic of prog_counter: an adder, a multiplexer and a register.">
                 <span class="figure-card__zoom" aria-hidden="true">Enlarge</span>
               </button>
-              <figcaption><strong>Figure 43 · <code>prog_counter</code> in Yosys.</strong> One <code>$add</code>, one <code>$mux</code>, one <code>$sdffe</code>: exactly the RTL.</figcaption>
+              <figcaption><strong><code>prog_counter</code> in Yosys.</strong> One <code>$add</code>, one <code>$mux</code>, one <code>$sdffe</code>: exactly the RTL.</figcaption>
             </figure>
+          </div>
+        </div>
+
+        <div class="subsection" id="vivado-build">
+          <h3 class="subsection__title reveal">Vivado build for the Nexys 4 DDR</h3>
+          <p class="subsection__desc reveal">Vivado 2018.2, part <code>xc7a100tcsg324-1</code>. One script builds three bitstreams. All three met timing with no failed routes.</p>
+          <div class="data-table-wrap glass-panel reveal">
+            <table class="data-table">
+              <caption class="sr-only">Vivado results after routing</caption>
+              <thead><tr><th scope="col"></th><th scope="col">T36 multiply</th><th scope="col">T38 sort</th><th scope="col">Two processors with RSA</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">LUTs (of 63 400)</th><td>191 (0.30 %)</td><td>590 (0.93 %)</td><td>2 581 (4.07 %)</td></tr>
+                <tr><th scope="row">of these used as data memory</th><td>0</td><td>32</td><td>64</td></tr>
+                <tr><th scope="row">Flip-flops (of 126 800)</th><td>256 (0.20 %)</td><td>558 (0.44 %)</td><td>1 986 (1.57 %)</td></tr>
+                <tr><th scope="row">CARRY4</th><td>37</td><td>42</td><td>107</td></tr>
+                <tr><th scope="row">Block RAM (18 Kb)</th><td>0</td><td>1</td><td>0</td></tr>
+                <tr><th scope="row">DSP multipliers</th><td>0</td><td>0</td><td>0</td></tr>
+                <tr><th scope="row">Slices (of 15 850)</th><td>108</td><td>227</td><td>928</td></tr>
+                <tr><th scope="row">Worst slack, 100 MHz board clock</th><td>5.246 ns</td><td>5.104 ns</td><td>5.689 ns</td></tr>
+                <tr><th scope="row">Worst slack, 25 MHz core clock</th><td>28.042 ns</td><td>24.745 ns</td><td>24.197 ns</td></tr>
+                <tr><th scope="row">Time the core needs</th><td>11.96 ns</td><td>15.26 ns</td><td>15.80 ns</td></tr>
+                <tr><th scope="row">Worst hold slack</th><td>0.121 ns</td><td>0.119 ns</td><td>0.053 ns</td></tr>
+                <tr><th scope="row">Failing paths</th><td>0</td><td>0</td><td>0</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="fine-print reveal">T36 and T38 are the same processor with a different program. The program is stored as constants and T36 never uses the data memory, so Vivado removed it. T38 is the fairer size for the baseline. The full reports are in <a class="link" href="https://github.com/iraslav/DSD8-HAQ/blob/main/doc/vivado/summary.txt" target="_blank" rel="noopener noreferrer">doc/vivado</a>.</p>
+          <div class="figure-pair">
+            <figure class="figure-card glass-panel reveal">
+              <button type="button" class="figure-card__media" data-lightbox="assets/board/vivado-t36.png" data-caption="Vivado, multiply design. write_bitstream complete, 0 failed routes, 191 LUTs, 256 flip-flops." aria-label="Enlarge: Vivado 2018.2 project summary and design runs for the multiply design">
+                <img src="assets/board/vivado-t36.png" width="1600" height="815" loading="lazy" decoding="async" alt="Vivado 2018.2 project summary and design runs for the multiply design">
+                <span class="figure-card__zoom" aria-hidden="true">Enlarge</span>
+              </button>
+              <figcaption><strong>Vivado, multiply design.</strong> <code>write_bitstream</code> complete, 0 failed routes, 191 LUTs, 256 flip-flops.</figcaption>
+            </figure>
+            <figure class="figure-card glass-panel reveal" data-stagger="1">
+              <button type="button" class="figure-card__media" data-lightbox="assets/board/vivado-console.png" data-caption="End of the build script. Three bitstreams, three times TIMING MET." aria-label="Enlarge: Vivado Tcl console showing TIMING MET for all three bitstreams">
+                <img src="assets/board/vivado-console.png" width="1600" height="815" loading="lazy" decoding="async" alt="Vivado Tcl console showing TIMING MET for all three bitstreams">
+                <span class="figure-card__zoom" aria-hidden="true">Enlarge</span>
+              </button>
+              <figcaption><strong>End of the build script.</strong> Three bitstreams, three times TIMING MET.</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="subsection" id="placement">
+          <h3 class="subsection__title reveal">Placement and routing: where the time goes</h3>
+          <p class="subsection__desc reveal">Placement gives every part a slice on the chip. Routing connects the slices with wires. On the slowest path of T36, wires take 9.133 ns of 11.776 ns, or 78 %.</p>
+          <div class="figure-pair">
+            <figure class="figure-card glass-panel reveal">
+              <button type="button" class="figure-card__media" data-lightbox="assets/figures/placement.png" data-caption="Slowest paths of T36 and T38. Grey squares are the slices on the path. In T38 one address wire feeds 298 inputs and takes 6.389 ns, 42 % of its path." aria-label="Enlarge: Slowest paths of T36 and T38 drawn on the grid of FPGA slices">
+                <img src="assets/figures/placement.png" width="1560" height="610" loading="lazy" decoding="async" alt="Slowest paths of T36 and T38 drawn on the grid of FPGA slices">
+                <span class="figure-card__zoom" aria-hidden="true">Enlarge</span>
+              </button>
+              <figcaption><strong>Slowest paths of T36 and T38.</strong> Grey squares are the slices on the path. In T38 one address wire feeds 298 inputs and takes 6.389 ns, 42 % of its path.</figcaption>
+            </figure>
+            <figure class="figure-card glass-panel reveal" data-stagger="1">
+              <button type="button" class="figure-card__media" data-lightbox="assets/figures/path-t36.png" data-caption="The T36 path as a time line. It runs from the program counter through the register read and the adder to R4. Dark is logic, white is wire." aria-label="Enlarge: Time line of the slowest T36 path, logic and wire delays">
+                <img src="assets/figures/path-t36.png" width="1530" height="350" loading="lazy" decoding="async" alt="Time line of the slowest T36 path, logic and wire delays">
+                <span class="figure-card__zoom" aria-hidden="true">Enlarge</span>
+              </button>
+              <figcaption><strong>The T36 path as a time line.</strong> It runs from the program counter through the register read and the adder to R4. Dark is logic, white is wire.</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="subsection" id="board-results">
+          <h3 class="subsection__title reveal">What the board showed</h3>
+          <p class="subsection__desc reveal">We ran five tests on 30 December 2026. SW15 is at the far left and SW0 at the far right. The green DONE light means the FPGA has accepted the bitstream.</p>
+          <div class="figure-pair">
+            <figure class="figure-card glass-panel reveal">
+              <button type="button" class="figure-card__media" data-lightbox="assets/board/t36-multiply.jpg" data-caption="T36, 13 × 7. LD6, 4, 3, 1 and 0 are lit: 64 + 16 + 8 + 2 + 1 = 91. LD15 is lit because the program has halted." aria-label="Enlarge: Nexys 4 DDR running the multiply program">
+                <img src="assets/board/t36-multiply.jpg" width="1180" height="1040" loading="lazy" decoding="async" alt="Nexys 4 DDR running the multiply program">
+                <span class="figure-card__zoom" aria-hidden="true">Enlarge</span>
+              </button>
+              <figcaption><strong>T36, 13 × 7.</strong> LD6, 4, 3, 1 and 0 are lit: 64 + 16 + 8 + 2 + 1 = 91. LD15 is lit because the program has halted.</figcaption>
+            </figure>
+            <figure class="figure-card glass-panel reveal" data-stagger="1">
+              <button type="button" class="figure-card__media" data-lightbox="assets/board/t38-sort.jpg" data-caption="T38, bubble sort of 5 3 9 1 7 2 8 4. LD0 shows the smallest value, 1. The display shows the largest, 9." aria-label="Enlarge: Nexys 4 DDR running the sort program">
+                <img src="assets/board/t38-sort.jpg" width="800" height="720" loading="lazy" decoding="async" alt="Nexys 4 DDR running the sort program">
+                <span class="figure-card__zoom" aria-hidden="true">Enlarge</span>
+              </button>
+              <figcaption><strong>T38, bubble sort of 5 3 9 1 7 2 8 4.</strong> LD0 shows the smallest value, 1. The display shows the largest, 9.</figcaption>
+            </figure>
+            <figure class="figure-card glass-panel reveal">
+              <button type="button" class="figure-card__media" data-lightbox="assets/board/rsa-wrong-keys.jpg" data-caption="RSA design, all key switches down. The display shows EE and LD15 stays dark. Processor B has refused the key." aria-label="Enlarge: RSA design with wrong keys, display EE">
+                <img src="assets/board/rsa-wrong-keys.jpg" width="790" height="700" loading="lazy" decoding="async" alt="RSA design with wrong keys, display EE">
+                <span class="figure-card__zoom" aria-hidden="true">Enlarge</span>
+              </button>
+              <figcaption><strong>RSA design, all key switches down.</strong> The display shows EE and LD15 stays dark. Processor B has refused the key.</figcaption>
+            </figure>
+            <figure class="figure-card glass-panel reveal" data-stagger="1">
+              <button type="button" class="figure-card__media" data-lightbox="assets/board/rsa-right-keys.jpg" data-caption="The same bitstream with the right keys, after BTNC. LD0 to LD7 are on, so the channel is open. 38 is the code of the character 8, the last byte that A sent to B." aria-label="Enlarge: RSA design with the right keys, display 38">
+                <img src="assets/board/rsa-right-keys.jpg" width="800" height="720" loading="lazy" decoding="async" alt="RSA design with the right keys, display 38">
+                <span class="figure-card__zoom" aria-hidden="true">Enlarge</span>
+              </button>
+              <figcaption><strong>The same bitstream with the right keys, after BTNC.</strong> LD0 to LD7 are on, so the channel is open. 38 is the code of the character 8, the last byte that A sent to B.</figcaption>
+            </figure>
+            <figure class="figure-card glass-panel reveal">
+              <button type="button" class="figure-card__media" data-lightbox="assets/board/rsa-debug.jpg" data-caption="Debug mode, started with BTNU held. LD0 to LD7 are the eight checks of B, LD8 to LD14 the first seven of A. All passed." aria-label="Enlarge: RSA design in debug mode, display db">
+                <img src="assets/board/rsa-debug.jpg" width="790" height="690" loading="lazy" decoding="async" alt="RSA design in debug mode, display db">
+                <span class="figure-card__zoom" aria-hidden="true">Enlarge</span>
+              </button>
+              <figcaption><strong>Debug mode, started with BTNU held.</strong> LD0 to LD7 are the eight checks of B, LD8 to LD14 the first seven of A. All passed.</figcaption>
+            </figure>
+            <div class="board-table">
+          <div class="data-table-wrap glass-panel reveal">
+            <table class="data-table">
+              <caption class="sr-only">Board tests: predicted and seen</caption>
+              <thead><tr><th scope="col">Test</th><th scope="col">Predicted by simulation</th><th scope="col">On the board</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">T36 multiply</th><td>LEDs 5B, LD15, display dark</td><td>the same</td></tr>
+                <tr><th scope="row">T38 sort</th><td>LEDs 01, digit 9, LD15</td><td>the same</td></tr>
+                <tr><th scope="row">RSA, wrong keys</th><td><code>EE</code>, LD0, LD8</td><td>the same</td></tr>
+                <tr><th scope="row">RSA, right keys</th><td>LD0–LD7, <code>38</code>, LD8, LD13, LD15</td><td>the same</td></tr>
+                <tr><th scope="row">RSA, debug mode</th><td>LD0–LD15, <code>db</code></td><td>the same</td></tr>
+              </tbody>
+            </table>
+          </div>
+              <p class="fine-print">The photos show the final results. We did not measure cycles on the board; the cycle counts on this page come from simulation.</p>
+            </div>
           </div>
         </div>
 
@@ -2335,8 +2452,8 @@ wire [8:0] sum9     = {1'b0, a} + {1'b0, b_eff} + subtract;</code></pre>
               <li class="asic-step is-done"><span class="asic-step__n">3</span><span class="asic-step__name">Power grid</span><span class="asic-step__tool">OpenROAD</span><span class="asic-step__out">met1 rails · met4 / met5 stripes</span></li>
               <li class="asic-step is-done"><span class="asic-step__n">4</span><span class="asic-step__name">Placement</span><span class="asic-step__tool">OpenROAD</span><span class="asic-step__out">global + detailed · 114 I/O pins</span></li>
               <li class="asic-step is-done"><span class="asic-step__n">5</span><span class="asic-step__name">Clock tree</span><span class="asic-step__tool">OpenROAD</span><span class="asic-step__out">511 buffers · skew 0.08 ns</span></li>
-              <li class="asic-step is-done"><span class="asic-step__n">6</span><span class="asic-step__name">Routing</span><span class="asic-step__tool">OpenROAD</span><span class="asic-step__out">≈ 289 mm wire · ≈ 60 000 vias · 0 DRC</span></li>
-              <li class="asic-step is-done"><span class="asic-step__n">7</span><span class="asic-step__name">Sign-off</span><span class="asic-step__tool">OpenSTA</span><span class="asic-step__out">+6.54 ns setup · +0.44 ns hold · 8.0 mW</span></li>
+              <li class="asic-step is-done"><span class="asic-step__n">6</span><span class="asic-step__name">Routing</span><span class="asic-step__tool">OpenROAD</span><span class="asic-step__out">≈ 289 mm wire · ≈ 60 000 vias · 0 routing errors</span></li>
+              <li class="asic-step is-done"><span class="asic-step__n">7</span><span class="asic-step__name">Timing and power</span><span class="asic-step__tool">OpenSTA</span><span class="asic-step__out">+6.54 ns setup · +0.44 ns hold · 8.0 mW</span></li>
               <li class="asic-step is-done"><span class="asic-step__n">8</span><span class="asic-step__name">GDSII</span><span class="asic-step__tool">KLayout</span><span class="asic-step__out">dsd8_cpu.gds</span></li>
               <li class="asic-step is-done is-warn"><span class="asic-step__n">9</span><span class="asic-step__name">Gate-level sim</span><span class="asic-step__tool">Icarus</span><span class="asic-step__out">42 / 59 programs match</span></li>
             </ol>
@@ -2345,11 +2462,11 @@ wire [8:0] sum9     = {1'b0, a} + {1'b0, b_eff} + subtract;</code></pre>
 
         <div class="layout-grid">
           <figure class="figure-card figure-card--dark glass-panel reveal">
-            <button type="button" class="figure-card__media" data-lightbox="assets/figures/layout-routing.jpg" data-caption="Figure 44 · Routed layout of dsd8_cpu, metal 2 to 5. Fine lines are signal wiring on met2 and met3; evenly spaced bands are the met4 / met5 power stripes; the I/O pins sit on the edges." aria-label="Enlarge Figure 44, routed layout">
+            <button type="button" class="figure-card__media" data-lightbox="assets/figures/layout-routing.jpg" data-caption="Routed layout of dsd8_cpu, metal 2 to 5. Fine lines are signal wiring on met2 and met3; evenly spaced bands are the met4 / met5 power stripes; the I/O pins sit on the edges." aria-label="Enlarge: routed layout">
               <img src="assets/figures/layout-routing.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="Routed layout of dsd8_cpu in SkyWater 130 nm showing signal wiring and power stripes.">
               <span class="figure-card__zoom" aria-hidden="true">Enlarge</span>
             </button>
-            <figcaption><strong>Figure 44 · routed <code>dsd8_cpu</code>, met2–met5.</strong></figcaption>
+            <figcaption><strong>Routed <code>dsd8_cpu</code>, met2–met5.</strong></figcaption>
           </figure>
           <div class="asic-metrics">
             <div class="metric glass-panel reveal"><span class="metric__v">0.25<small> mm²</small></span><span class="metric__l">die, 503 × 503 µm</span></div>
@@ -2358,7 +2475,7 @@ wire [8:0] sum9     = {1'b0, a} + {1'b0, b_eff} + subtract;</code></pre>
             <div class="metric glass-panel reveal" data-stagger="3"><span class="metric__v">8.0<small> mW</small></span><span class="metric__l">power, 57 % sequential</span></div>
             <aside class="finding glass-panel reveal">
               <span class="finding__kicker">What gate-level simulation found</span>
-              <p><strong>17 of 59 programs fail on the routed netlist, all for one reason:</strong> they read data memory before writing it. In silicon the 2 048 memory flip-flops power up as X. The <code>initial</code> block that clears memory (D3) is honoured by Icarus and by the FPGA bitstream, but an ASIC has no initial values.</p>
+              <p><strong>17 of 59 programs fail on the routed netlist, all for one reason:</strong> they read data memory before writing it. In silicon the 2 048 memory flip-flops power up as X. The <code>initial</code> block that clears memory (D3) works in Icarus and in the FPGA bitstream, but an ASIC has no initial values.</p>
               <p>The fix is a reset-driven or boot-time clear, or better an SRAM macro. "Passes in simulation and on the FPGA" is not the same as "correct hardware".</p>
             </aside>
           </div>
@@ -2372,7 +2489,7 @@ wire [8:0] sum9     = {1'b0, a} + {1'b0, b_eff} + subtract;</code></pre>
         <header class="section__header reveal">
           <div class="section__num">10 · Results &amp; performance</div>
           <h2 class="section__title" id="results-title">Every number, with its evidence</h2>
-          <p class="section__lead">Each figure comes from the repository's scripts, the synthesis runs or the sky130 flow, and points to where it is proven.</p>
+          <p class="section__lead">Each figure comes from the repository's scripts, the Vivado reports, the board tests or the sky130 flow, and points to where it is proven.</p>
         </header>
 
         <ul class="results-grid">
@@ -2384,8 +2501,11 @@ wire [8:0] sum9     = {1'b0, a} + {1'b0, b_eff} + subtract;</code></pre>
           <li class="result-card glass-panel reveal" data-stagger="2"><span class="result-card__label">Decoder</span><span class="result-card__value">65 536</span><span class="result-card__sub">every instruction word checked</span></li>
           <li class="result-card glass-panel reveal"><span class="result-card__label">ALU</span><span class="result-card__value">96 000</span><span class="result-card__sub">constrained-random pairs, 0 mismatches</span></li>
           <li class="result-card glass-panel reveal" data-stagger="1"><span class="result-card__label">Average CPI, 59 programs</span><span class="result-card__value">3.056</span><span class="result-card__sub">3 + I/O wait cycles · 8.18 MIPS</span></li>
-          <li class="result-card glass-panel reveal" data-stagger="2"><span class="result-card__label">FPGA, core / secure system</span><span class="result-card__value">238 / 2 806</span><span class="result-card__sub">LUTs · 1.1 % / 13.5 % of xc7a35t</span></li>
-          <li class="result-card glass-panel reveal"><span class="result-card__label">ASIC, sky130</span><span class="result-card__value">0.25 mm²</span><span class="result-card__sub">+6.54 ns at 50 MHz · ≈ 74 MHz · 8.0 mW · 0 DRC</span></li>
+          <li class="result-card glass-panel reveal" data-stagger="2"><span class="result-card__label">FPGA, core with T38 / RSA system</span><span class="result-card__value">590 / 2 581</span><span class="result-card__sub">LUTs in Vivado · 0.93 % / 4.07 % of xc7a100t</span></li>
+          <li class="result-card glass-panel reveal"><span class="result-card__label">Vivado timing</span><span class="result-card__value">3 / 3 met</span><span class="result-card__sub">at least 24.197 ns of 40 ns left on the core clock · <a class="link" href="#vivado-build">build</a></span></li>
+          <li class="result-card glass-panel reveal" data-stagger="1"><span class="result-card__label">Board tests, Nexys 4 DDR</span><span class="result-card__value">5 / 5</span><span class="result-card__sub">as predicted by simulation · <a class="link" href="#board-results">photos</a></span></li>
+          <li class="result-card glass-panel reveal" data-stagger="2"><span class="result-card__label">Post-synthesis check</span><span class="result-card__value">59 / 59</span><span class="result-card__sub">programs identical on the Yosys gate netlist</span></li>
+          <li class="result-card glass-panel reveal"><span class="result-card__label">ASIC, sky130</span><span class="result-card__value">0.25 mm²</span><span class="result-card__sub">+6.54 ns at 50 MHz · ≈ 74 MHz · 8.0 mW · 0 routing errors</span></li>
           <li class="result-card glass-panel reveal" data-stagger="1"><span class="result-card__label">Gate-level simulation</span><span class="result-card__value">42 / 59</span><span class="result-card__sub">all 17 failures traced to one cause</span></li>
           <li class="result-card glass-panel reveal" data-stagger="2"><span class="result-card__label">RSA engine vs <code>pow()</code></span><span class="result-card__value">10 400</span><span class="result-card__sub">vectors, 0 mismatches; latency formula exact on 10 000</span></li>
           <li class="result-card glass-panel reveal"><span class="result-card__label">Extension fault injection</span><span class="result-card__value">15 / 15</span><span class="result-card__sub">M21–M35 caught</span></li>
@@ -2408,7 +2528,7 @@ wire [8:0] sum9     = {1'b0, a} + {1'b0, b_eff} + subtract;</code></pre>
             <div class="data-table-wrap perf__fallback">
               <table class="data-table data-table--mono" id="perf-table">
                 <caption class="sr-only">Cycles per program</caption>
-                <thead><tr><th scope="col">Program</th><th scope="col">Instr.</th><th scope="col">Measured</th><th scope="col">CPI</th><th scope="col">Waits</th><th scope="col">2-cycle FSM</th><th scope="col">Pipeline</th><th scope="col">Speed-up</th><th scope="col">Board time</th></tr></thead>
+                <thead><tr><th scope="col">Program</th><th scope="col">Instr.</th><th scope="col">Measured</th><th scope="col">CPI</th><th scope="col">Waits</th><th scope="col">2-cycle FSM</th><th scope="col">Pipeline</th><th scope="col">Speed-up</th><th scope="col">Time at 25 MHz</th></tr></thead>
                 <tbody>
                   <tr data-perf="T36_multiply,153,102,69,2.22"><td>T36_multiply</td><td>51</td><td>153</td><td>3.00</td><td>0</td><td>102</td><td>69</td><td>2.22×</td><td>6.12 µs</td></tr>
                   <tr data-perf="T37_popcount,132,88,64,2.06"><td>T37_popcount</td><td>44</td><td>132</td><td>3.00</td><td>0</td><td>88</td><td>64</td><td>2.06×</td><td>5.28 µs</td></tr>
@@ -2421,7 +2541,7 @@ wire [8:0] sum9     = {1'b0, a} + {1'b0, b_eff} + subtract;</code></pre>
               </table>
             </div>
           </div>
-          <p class="fine-print reveal">Also measured: X04_io_slow_readback 10 instructions, 37 cycles (CPI 3.70, 7 waits); R00042_random 269 instructions, 817 cycles (CPI 3.04, 10 waits). On the board T36 shows <code>0101 1011</code> = 91 on the LEDs, T37 shows 6, T38 shows 1 on the LEDs and 9 on the display, T39 shows FE and 00.</p>
+          <p class="fine-print reveal">Also measured: X04_io_slow_readback 10 instructions, 37 cycles (CPI 3.70, 7 waits); R00042_random 269 instructions, 817 cycles (CPI 3.04, 10 waits). T36 and T38 also ran on the board: T36 shows <code>0101 1011</code> = 91 on the LEDs, T38 shows 1 on the LEDs and 9 on the display. The other programs ran in simulation only.</p>
         </div>
 
         <div class="two-up">
@@ -2429,7 +2549,7 @@ wire [8:0] sum9     = {1'b0, a} + {1'b0, b_eff} + subtract;</code></pre>
             <h3 class="panel-title">Where the time goes</h3>
             <ol class="numbered">
               <li><strong>Two of every three cycles do no architectural work.</strong> FETCH and EXECUTE only let values settle; that is the price of D1.</li>
-              <li><strong>The clock is divided, not timed.</strong> Static timing puts the critical path at 13.46 ns, so about 74 MHz is possible: roughly 3× from the clock alone.</li>
+              <li><strong>The clock has room to spare.</strong> At 25 MHz the core has 40 ns. Vivado says it needs 11.96 to 15.80 ns, which suggests 63 to 84 MHz depending on the design.</li>
               <li><strong>I/O waits.</strong> In T34, 369 of 1 092 cycles (34 %) are spent waiting for SLOW_ECHO.</li>
               <li><strong>In the secure channel, the enclave dominates.</strong> Processor A spends almost half its cycles stalled on RES reads; for E = 3, 238 of 306 engine cycles cannot change the result.</li>
               <li><strong>The ISA costs instructions.</strong> No add-immediate, MOV is really OR, no signed branch, no call (T29 inlines a block eight times).</li>
@@ -2440,7 +2560,7 @@ wire [8:0] sum9     = {1'b0, a} + {1'b0, b_eff} + subtract;</code></pre>
             <ol class="numbered">
               <li><strong>Merge FETCH into the previous commit</strong> with a registered IR: CPI 3 → 2.</li>
               <li><strong>A three-stage pipeline:</strong> about 2× on our programs, at the cost of hazard logic and a harder retire interface.</li>
-              <li><strong>Real timing closure:</strong> an MMCM and constraints instead of the ÷4 divider.</li>
+              <li><strong>A 50 MHz build:</strong> the Vivado reports suggest that dividing by 2 would work. We have not built it.</li>
               <li><strong>ADDI</strong> in the unused encoding <code>0001 ddd 1 iiiiiiii</code> (bit 8 of an LDI word is always 0).</li>
               <li><strong>A faster RSA engine that leaks no more:</strong> early exit for the public exponent only; constant-time schedule for D; radix-4 or Montgomery multiplication.</li>
               <li><strong>ASIC memory:</strong> an SRAM macro with a reset-driven clear instead of 2 048 flip-flops.</li>
@@ -2526,7 +2646,7 @@ wire [8:0] sum9     = {1'b0, a} + {1'b0, b_eff} + subtract;</code></pre>
                   <tr><td>15</td><td>tb_dsd8_secure_top.v</td><td>review (mutation)</td><td>10 min</td><td>e6471b7</td></tr>
                   <tr><td>16</td><td>enclave_client.asm</td><td>inspection</td><td>8 min</td><td>c478f00</td></tr>
                   <tr><td>17</td><td>tb_rsa_debug.v</td><td>review (mutation)</td><td>6 min</td><td>c478f00</td></tr>
-                  <tr><td>18</td><td>rtl/rsa_enclave.v, scripts/gen_debug_session.py</td><td>review (security)</td><td>25 min</td><td>to be committed</td></tr>
+                  <tr><td>18</td><td>rtl/rsa_enclave.v, scripts/gen_debug_session.py</td><td>review (security)</td><td>25 min</td><td>in main</td></tr>
                 </tbody>
               </table>
             </div>
@@ -2558,7 +2678,7 @@ wire [8:0] sum9     = {1'b0, a} + {1'b0, b_eff} + subtract;</code></pre>
                   <tr><td>Weak cryptographic challenges</td><td>some challenges accepted wrong keys</td><td>exhaustive search over every wrong key (bugs #10, #14)</td></tr>
                   <tr><td>Program too large</td><td>the client grew to 515 words silently</td><td>shortened it, added a 512-word guard (bug #16)</td></tr>
                   <tr><td>FPGA versus ASIC</td><td>memory initialisation only exists in simulation and on the FPGA</td><td>found by gate-level simulation of the routed netlist</td></tr>
-                  <tr><td>A fair team split</td><td>the first split gave one member most of the files</td><td>rebalanced to 48 / 48 / 49 and replayed the push order</td></tr>
+                  <tr><td>A fair team split</td><td>the first split gave one member most of the files</td><td>divided the remaining work again by subject</td></tr>
                 </tbody>
               </table>
             </div>
@@ -2577,11 +2697,11 @@ wire [8:0] sum9     = {1'b0, a} + {1'b0, b_eff} + subtract;</code></pre>
           <p class="section__lead">We would rather list these ourselves than have them found.</p>
         </header>
         <ul class="limits-list">
-          <li class="limit glass-panel reveal"><span class="badge badge--warn">partly met</span><h3>R16 · data memory cleared on reset</h3><p>Cleared once at power-up by an <code>initial</code> block; a later reset does not clear it, because the frozen <code>data_memory</code> has no reset port.</p><p class="limit__close"><strong>Would close it:</strong> a reset-driven or boot-time clear.</p></li>
+          <li class="limit glass-panel reveal"><span class="badge badge--warn">partly met</span><h3>R16 · data memory cleared on reset</h3><p>In the original <code>rtl/</code> it is cleared once at power-up; a later reset does not clear it, because the frozen <code>data_memory</code> has no reset port. The board version fixes this.</p><p class="limit__close"><strong>Would close it:</strong> moving the board version's fix into <code>rtl/</code>.</p></li>
           <li class="limit glass-panel reveal"><span class="badge badge--warn">42 / 59</span><h3>Gate-level simulation of the routed ASIC</h3><p>The 17 failing programs read data memory before writing it; in silicon those flip-flops start as X.</p><p class="limit__close"><strong>Would close it:</strong> the same fix as R16, or an SRAM macro with a clear.</p></li>
           <li class="limit glass-panel reveal"><span class="badge">3.056</span><h3>CPI</h3><p>About a third of the throughput of a single-cycle design at the same clock.</p><p class="limit__close"><strong>Would close it:</strong> a 2-cycle FSM (CPI 2) or a 3-stage pipeline.</p></li>
-          <li class="limit glass-panel reveal"><span class="badge badge--warn">not signed off</span><h3>Board timing</h3><p>The core clock is 100 MHz ÷ 4 without Vivado timing constraints; static timing exists only for the ASIC netlist of <code>dsd8_cpu</code>.</p><p class="limit__close"><strong>Would close it:</strong> an MMCM and timing constraints in Vivado.</p></li>
-          <li class="limit glass-panel reveal"><span class="badge badge--warn">not measured</span><h3>Enclave timing</h3><p>No static timing run on <code>rsa_enclave</code>.</p><p class="limit__close"><strong>Would close it:</strong> run the ASIC or Vivado flow with <code>rsa_enclave</code> as top.</p></li>
+          <li class="limit glass-panel reveal"><span class="badge badge--warn">5 cases</span><h3>Board tests</h3><p>On the board we ran T36, T38 and the RSA demonstration in three situations. The other 57 of the 59 test programs ran in simulation only.</p><p class="limit__close"><strong>Would close it:</strong> a bitstream for each remaining program.</p></li>
+          <li class="limit glass-panel reveal"><span class="badge badge--warn">33 warnings</span><h3>Vivado warnings</h3><p>Synthesis of the RSA design gave 33 warnings and no errors. We have not worked through them one by one.</p><p class="limit__close"><strong>Would close it:</strong> checking each warning.</p></li>
           <li class="limit glass-panel reveal"><span class="badge">by design</span><h3>Key-consistency check</h3><p>Detects a wrongly set key; it is not authentication, and the challenge is predictable.</p><p class="limit__close"><strong>Would close it:</strong> random challenges from both sides and signatures.</p></li>
           <li class="limit glass-panel reveal"><span class="badge badge--bad">open</span><h3>RSA timing leak</h3><p>Decryption time reveals the Hamming weight of D.</p><p class="limit__close"><strong>Would close it:</strong> constant-time exponentiation for D.</p></li>
           <li class="limit glass-panel reveal"><span class="badge">by design</span><h3>RSA strength</h3><p>16-bit keys, textbook RSA without padding.</p><p class="limit__close">Out of scope for a teaching design.</p></li>
@@ -2604,7 +2724,7 @@ wire [8:0] sum9     = {1'b0, a} + {1'b0, b_eff} + subtract;</code></pre>
           <div class="tabs__list" role="tablist" aria-label="Platform">
             <button type="button" role="tab" id="tab-win" aria-controls="panel-win" aria-selected="true" tabindex="0" class="tabs__tab is-active">Windows</button>
             <button type="button" role="tab" id="tab-linux" aria-controls="panel-linux" aria-selected="false" tabindex="-1" class="tabs__tab">Linux / WSL</button>
-            <button type="button" role="tab" id="tab-board" aria-controls="panel-board" aria-selected="false" tabindex="-1" class="tabs__tab">Basys 3 board</button>
+            <button type="button" role="tab" id="tab-board" aria-controls="panel-board" aria-selected="false" tabindex="-1" class="tabs__tab">Nexys 4 DDR board</button>
           </div>
 
           <div class="tabs__panel glass-panel" role="tabpanel" id="panel-win" aria-labelledby="tab-win" tabindex="0">
@@ -2636,11 +2756,20 @@ wire [8:0] sum9     = {1'b0, a} + {1'b0, b_eff} + subtract;</code></pre>
           </div>
 
           <div class="tabs__panel glass-panel" role="tabpanel" id="panel-board" aria-labelledby="tab-board" tabindex="0" hidden>
-            <p>The core demonstration is described in <code>doc/demo_guide.md</code>. For the secure top:</p>
+            <p>The <a class="link" href="https://github.com/iraslav/DSD8-HAQ/blob/main/fpga/nexys4ddr/GUIDE.pdf" target="_blank" rel="noopener noreferrer">PDF guide</a> has the same steps with a table of common errors.</p>
             <ol class="numbered">
-              <li>Set <kbd>SW0</kbd>–<kbd>SW7</kbd> to <code>0x71</code> (A's key byte) and <kbd>SW8</kbd>–<kbd>SW14</kbd> to <code>0x2B</code> (B's key byte), then raise <kbd>SW15</kbd> to release reset.</li>
-              <li>Press <kbd>BTNC</kbd> to retry after a failed key check (B shows <code>EE</code>).</li>
-              <li>Hold <kbd>BTNU</kbd> while <kbd>SW15</kbd> goes up to start in DEBUG mode.</li>
+              <li>Install Vivado with Artix-7 support and the cable drivers. We used 2018.2.</li>
+              <li>Copy <code>fpga/nexys4ddr</code> to a short path without spaces, for example <code>C:\DSD8_Nexys4DDR</code>.</li>
+              <li>In Vivado choose <strong>Tools &gt; Run Tcl Script</strong> and select <code>build.tcl</code>. When it finishes, every line of <code>output\summary.txt</code> must say TIMING MET.</li>
+              <li>Set jumper JP1 to JTAG and JP3 to USB, put all switches down, connect the PROG/UART port and switch the board on.</li>
+              <li>In the <strong>Hardware Manager</strong> choose <strong>Open Target &gt; Auto Connect</strong>, then <strong>Program Device</strong> and pick a <code>.bit</code> file. The DONE light turns on.</li>
+              <li>Raise <kbd>SW15</kbd> to run. <code>dsd8_t36_multiply.bit</code> shows 5B on the LEDs; <code>dsd8_t38_sort.bit</code> shows LD0 and the digit 9.</li>
+            </ol>
+            <p>For <code>dsd8_secure_rsa.bit</code>:</p>
+            <ol class="numbered">
+              <li>With all key switches down, raise <kbd>SW15</kbd>. The display shows <code>EE</code>.</li>
+              <li>Set <kbd>SW0</kbd>–<kbd>SW7</kbd> to <code>0x71</code> (switches 0, 4, 5, 6) and <kbd>SW8</kbd>–<kbd>SW14</kbd> to <code>0x2B</code> (switches 8, 9, 11, 13), then press <kbd>BTNC</kbd>. The display shows <code>38</code>.</li>
+              <li>For DEBUG mode, put <kbd>SW15</kbd> down, hold <kbd>BTNU</kbd> and raise <kbd>SW15</kbd>. The display shows <code>db</code>.</li>
             </ol>
           </div>
         </div>
@@ -2657,8 +2786,8 @@ wire [8:0] sum9     = {1'b0, a} + {1'b0, b_eff} + subtract;</code></pre>
 <b>scripts/</b>    test runners, random-program generator, mutation check, RSA key analysis, lint
 <b>synth/</b>      Yosys scripts
 <b>asic/</b>       OpenROAD flow, constraints, reports
-<b>fpga/</b>       Basys 3 pin constraints for both board tops
-<b>doc/</b>        design report, verification report, bug log, mutation results, guides</code></pre>
+<b>fpga/</b>       nexys4ddr/: Verilog, pins, build script and guide for the board
+<b>doc/</b>        vivado/ (timing and utilization reports), design report, verification report, bug log, mutation results, guides</code></pre>
         </div>
       </div>
     </section>
@@ -2685,8 +2814,8 @@ wire [8:0] sum9     = {1'b0, a} + {1'b0, b_eff} + subtract;</code></pre>
           <li><a class="link" href="https://steveicarus.github.io/iverilog/" target="_blank" rel="noopener noreferrer">Icarus Verilog documentation</a> · <a class="link" href="https://github.com/steveicarus/iverilog" target="_blank" rel="noopener noreferrer">source</a></li>
           <li><a class="link" href="https://gtkwave.sourceforge.net/" target="_blank" rel="noopener noreferrer">GTKWave</a> · <a class="link" href="https://www.verilator.org/" target="_blank" rel="noopener noreferrer">Verilator</a> · <a class="link" href="https://code.visualstudio.com/" target="_blank" rel="noopener noreferrer">Visual Studio Code</a></li>
           <li><a class="link" href="https://docs.python.org/3/library/functions.html#pow" target="_blank" rel="noopener noreferrer">Python built-in <code>pow</code></a> (the RSA reference)</li>
-          <li><a class="link" href="https://docs.github.com/en/actions" target="_blank" rel="noopener noreferrer">GitHub Actions</a> · <a class="link" href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners" target="_blank" rel="noopener noreferrer">code owners</a> · <a class="link" href="https://git-scm.com/doc" target="_blank" rel="noopener noreferrer">Git</a></li>
-          <li><a class="link" href="https://digilent.com/reference/programmable-logic/basys-3/reference-manual" target="_blank" rel="noopener noreferrer">Digilent Basys 3 Reference Manual</a></li>
+          <li><a class="link" href="https://git-scm.com/doc" target="_blank" rel="noopener noreferrer">Git</a></li>
+          <li><a class="link" href="https://digilent.com/reference/_export/xhtml/programmable-logic/nexys-4-ddr/reference-manual" target="_blank" rel="noopener noreferrer">Digilent Nexys 4 DDR Reference Manual</a></li>
           <li><a class="link" href="https://ieeexplore.ieee.org/document/1620780" target="_blank" rel="noopener noreferrer">IEEE Std 1364-2005, Verilog HDL</a></li>
           <li>Rivest, Shamir, Adleman, "A method for obtaining digital signatures and public-key cryptosystems", <a class="link" href="https://doi.org/10.1145/359340.359342" target="_blank" rel="noopener noreferrer">CACM 21(2), 1978</a></li>
           <li>Menezes, van Oorschot, Vanstone, <a class="link" href="https://cacr.uwaterloo.ca/hac/" target="_blank" rel="noopener noreferrer"><em>Handbook of Applied Cryptography</em></a>, ch. 14</li>
@@ -2695,7 +2824,7 @@ wire [8:0] sum9     = {1'b0, a} + {1'b0, b_eff} + subtract;</code></pre>
         </ol>
       </details>
       <div class="footer-meta">
-        <span>Basys 3 product photograph courtesy of Digilent, Inc., used for educational project documentation.</span>
+        <span>Board photographs taken by the team, 30 December 2026.</span>
         <span>Teaching-design note: the RSA enclave uses 16-bit textbook RSA without padding or public-key authentication and is built for hardware architecture education only.</span>
       </div>
     </div>

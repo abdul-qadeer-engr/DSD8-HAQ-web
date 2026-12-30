@@ -1,13 +1,13 @@
 (function () {
-  // Ownership tables and reflections from README §2 and §16.
+  // Ownership tables and reflections from README §2 and §20.
   const TEAM_DATA = {
     A: {
       letter: 'A',
       name: 'Abdul Qadeer',
       role: 'Fetch and decode · core integration · security enclave and debugger',
-      photo: 'assets/abdul-qadeer.jpg',
+      photo: 'assets/abdul-qadeer.png',
       owner: 'var(--owner-a)',
-      files: '48 of 145 repository files · student ID 133-23-0026',
+      files: 'Student ID 133-23-0026',
       rows: [
         ['Core RTL', 'prog_counter, instr_memory, instr_decoder; the dsd8_cpu integration glue (shared, led by A)'],
         ['Extension', 'rsa_enclave (key storage, command decoding, mode selector, the whole debug unit) and the two-processor top dsd8_secure_top'],
@@ -21,9 +21,9 @@
       letter: 'B',
       name: 'Hitesh Kumar',
       role: 'Register file, ALU, flags · RSA engine · verification lead',
-      photo: 'assets/hitesh-kumar.jpg',
+      photo: 'assets/hitesh-kumar.png',
       owner: 'var(--owner-b)',
-      files: '48 of 145 repository files · student ID 133-23-0031',
+      files: 'Student ID 133-23-0031',
       rows: [
         ['Core RTL', 'register_file, alu, flags_reg'],
         ['Extension', 'rsa_modexp, the 16-bit modular-exponentiation engine (bit-serial multiplier, square-and-multiply)'],
@@ -36,18 +36,18 @@
     C: {
       letter: 'C',
       name: 'Afzal Khan',
-      role: 'Control unit, data memory, I/O · board top · build and CI',
-      photo: 'assets/afzal-khan.jpg',
+      role: 'Control unit, data memory, I/O · board top · build scripts',
+      photo: 'assets/afzal-khan.png',
       owner: 'var(--owner-c)',
-      files: '49 of 145 repository files · student ID 033-23-0020',
+      files: 'Student ID 033-23-0020',
       rows: [
         ['Core RTL', 'data_memory, control_unit, io_bus'],
         ['Extension', 'board top dsd8_top, seg7_driver, btn_debounce, the inter-processor cpu_mailbox'],
-        ['Verification', 'conformance groups T2, T5 and T6, Makefile, lint script, GitHub Actions CI'],
+        ['Verification', 'conformance groups T2, T5 and T6, Makefile, lint script'],
         ['Documents', 'control-signal table, FPGA pin constraints, demonstration guide'],
-        ['Pushes', 'C0 (repository, CI, stubs), C1 (control, memory and I/O), C2 (board top)']
+        ['Pushes', 'C0 (repository, scripts, stubs), C1 (control, memory and I/O), C2 (board top)']
       ],
-      reflection: 'Writing the control-signal table for all sixteen opcodes before any Verilog saved me the most time: the control unit never had a functional bug. The board was humbler: I had put the clock divider in reset, and the core never saw a clock edge to leave it (bug #6). Replaying C0 → B1 → C1 → A1 → B2 → C2 → A2 with CI green after each push was the proof that our split of the work fitted together.'
+      reflection: 'Writing the control-signal table for all sixteen opcodes before any Verilog saved me the most time: the control unit never had a functional bug. The board was humbler: I had put the clock divider in reset, and the core never saw a clock edge to leave it (bug #6). The gate-level result on data memory is the lesson I will remember from the ASIC flow: my initial block worked in every simulation, and it does not exist in silicon.'
     }
   };
 
@@ -99,7 +99,7 @@
       });
       reflEl.innerHTML = '';
       const strong = document.createElement('strong');
-      strong.textContent = 'Personal reflection (README §16, abridged)';
+      strong.textContent = 'Personal reflection (README §20, abridged)';
       reflEl.appendChild(strong);
       reflEl.appendChild(document.createTextNode(member.reflection));
       dialog.style.setProperty('--dialog-owner', member.owner);
